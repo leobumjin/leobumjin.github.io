@@ -440,7 +440,7 @@ permalink: /work/
           (type === 'project' ? ' is-project' : '') +
           (type === 'experience' ? ' is-experience' : '') +
           (type === 'education' ? ' is-education' : '') +
-        '">' +
+        '"' + (compactPublication && item.id ? ' id="' + escapeHtml(item.id) + '"' : '') + '>' +
           '<div class="work-item-date-column">' +
             '<div class="work-item-date">' + escapeHtml(item.date || '') + '</div>' +
             (chipHtml ? '<div class="work-item-chips">' + chipHtml + '</div>' : '') +
@@ -458,6 +458,21 @@ permalink: /work/
           (actions ? '<div class="work-item-actions">' + actions + '</div>' : '') +
         '</article>';
     }
+
+    var highlightedPublication;
+    function scrollToPublication() {
+      if (highlightedPublication) highlightedPublication.classList.remove('is-highlighted');
+      var hash = window.location.hash;
+      highlightedPublication = hash.startsWith('#publication-')
+        ? document.getElementById(hash.slice(1))
+        : null;
+      if (highlightedPublication) {
+        highlightedPublication.classList.add('is-highlighted');
+        highlightedPublication.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    }
+
+    window.addEventListener('hashchange', scrollToPublication);
 
     sections.forEach(function (section) {
       var root = document.getElementById(section.id);
@@ -490,6 +505,7 @@ permalink: /work/
                 (year ? '<h3 class="work-publication-year">' + escapeHtml(year) + '</h3>' : '') +
                 publicationsByYear.get(year).join('') + '</div>';
             }).join('');
+            scrollToPublication();
             return;
           }
           root.innerHTML = items.map(function (item) {

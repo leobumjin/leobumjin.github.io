@@ -10,6 +10,7 @@
 },
 "items": [
   {
+    "id": "publication-belief-maintenance-under-retraction-in-large-language-models",
     "title": "Belief Maintenance under Retraction in Large Language Models",
     "authors": "<strong>Bumjin Park</strong>, Jaesik Choi",
     "venue": "International Conference on Learning Representations",
@@ -20,6 +21,7 @@
     ]
   },
   {
+    "id": "publication-multi-principal-authority-resolution-in-large-language-models",
     "title": "Multi-Principal Authority Resolution in Large Language Models",
     "authors": "<strong>Bumjin Park</strong>, Yonguk Park, Jongeun Baek, Yeonjea Kim, Jaesik Choi",
     "venue": "International Conference on Learning Representations",
@@ -30,6 +32,7 @@
     ]
   },
 	{
+	  "id": "publication-lifted-representation-hypothesis-in-language-models",
 	  "title": "Lifted Representation Hypothesis in Language Models",
 	  "authors": "<strong>Bumjin Park</strong>, Jaesik Choi",
 	  "authors-note": "",
@@ -41,6 +44,7 @@
 	  ]
 	  },
 		{
+		  "id": "publication-incomplete-prompt-jailbreaks",
 		  "title": "Incomplete Prompt Jailbreaks",
 	  "authors": "Yeonjea Kim, <strong>Bumjin Park</strong>, Jaesik Choi",
 	  "authors-note": "",
@@ -53,6 +57,7 @@
 	  ]
 	  },
   {
+      "id": "publication-deontological-keyword-bias",
       "title": "Deontological Keyword Bias: The Impact of Modal Expressions on Normative Judgments of Language Models",
       "authors": "<strong>Bumjin Park</strong>, Jinsil Lee, Jaesik Choi",
       "venue": "Annual Meeting of the Association for Computational Linguistics",
@@ -63,6 +68,7 @@
       ]
     },
     {
+      "id": "publication-memorizing-documents-with-guidance-in-large-language-models",
       "title": "Memorizing Documents with Guidance in Large Language Models",
       "authors": "<strong>Bumjin Park</strong>, Jaesik Choi",
       "venue": "International Joint Conference on Artificial Intelligence",

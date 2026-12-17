@@ -216,10 +216,14 @@ _styles: >
 
     const renderNewsCard = function(item, dateText) {
       const date = dateText ? '<p class="home-news-date">' + escapeHtml(dateText) + '</p>' : '';
-      const safeUrl = sanitizeUrl(item.url || '');
+      const publicationLink = item.url.startsWith('/work/#publication-');
+      const safeUrl = sanitizeUrl(publicationLink
+        ? '{{ "/work/" | relative_url }}' + item.url.slice('/work/'.length)
+        : item.url);
+      const linkAttributes = publicationLink ? '' : ' target="_blank" rel="noreferrer"';
       const title = formatInlineBreaks(item.title || '');
       const body = safeUrl
-        ? '<a class="home-news-title-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noreferrer">' +
+        ? '<a class="home-news-title-link" href="' + escapeHtml(safeUrl) + '"' + linkAttributes + '>' +
             title + '</a>'
         : '<span class="home-news-text">' + title + '</span>';
 
