@@ -48,6 +48,7 @@
   }
 
   .home-editorial {
+    --home-heading-inset: 0.8rem;
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 2.5rem;
@@ -57,7 +58,12 @@
   .home-intro .home-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
+    padding-top: var(--home-heading-inset);
     padding-bottom: 1.25rem;
+  }
+
+  .home-intro .home-profile-heading {
+    align-items: start;
   }
 
   .home-intro .home-hero-media {
@@ -65,29 +71,17 @@
   }
 
   .home-editorial > .home-news {
-    margin-top: 0.8rem;
+    margin-top: var(--home-heading-inset);
     padding-top: 0;
-    padding-left: 1.75rem;
-    border-top: none;
-    border-left: 1px solid var(--global-divider-color);
   }
 
   .home-editorial > .home-news .home-section-heading {
     margin-bottom: 0.65rem;
   }
 
-  .home-editorial > .home-news .home-news-item {
-    gap: 0.3rem;
-    padding: 0.8rem 0;
-  }
-
   .home-editorial > .home-news .home-news-title-link {
     font-size: 1.05rem;
     line-height: 1.45;
-  }
-
-  .home-editorial > .home-news .home-news-item:first-child {
-    border-top: 2px solid var(--global-theme-color);
   }
 }
 
@@ -370,7 +364,6 @@ html[data-theme='dark'] .home-contact-copy-btn.is-copied img {
 
 .home-news {
   padding-top: 1.35rem;
-  border-top: 1px solid var(--global-divider-color);
 }
 
 .home-section-heading {
@@ -408,11 +401,6 @@ html[data-theme='dark'] .home-contact-copy-btn.is-copied img {
   gap: 0.85rem;
   align-items: center;
   padding: 0.85rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--global-divider-color) 40%, transparent);
-}
-
-.home-news-item:last-child {
-  border-bottom: none;
 }
 
 .home-news-rail {
@@ -546,17 +534,14 @@ html[data-theme='dark'] .home-contact-copy-btn.is-copied img {
 @media (min-width: 901px) {
   .home-news-list {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.3rem;
+    row-gap: 0.15rem;
   }
 
   .home-news-item {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    align-items: start;
-    gap: 0.55rem;
-    padding: 1.15rem 0 1.4rem;
-    border-top: 1px solid var(--global-divider-color);
-    border-bottom: none;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.65rem;
+    padding: 0.45rem 0;
   }
 
   .home-news-date-wrap {

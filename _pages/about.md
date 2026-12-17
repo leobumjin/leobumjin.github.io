@@ -189,14 +189,10 @@ _styles: >
       const parts = String(item.date || '').split('-');
       const year = parts[0] || '';
       const month = Number(parts[1]);
-      const day = Number(parts[2]);
       const monthName = month >= 1 && month <= 12
         ? new Date(Date.UTC(2000, month - 1, 1)).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) : '';
-      const date = [monthName, day || ''].filter(Boolean).join(' ');
       return {
-        year: year,
-        date: date,
-        fullDate: date ? date + (day ? ', ' : ' ') + year : year,
+        date: [monthName, year].filter(Boolean).join(' '),
         title: item.title || 'Untitled',
         url: item.url || '',
         highlight: ['broadcast', 'conference'].includes(item.highlight) ? item.highlight : '',
@@ -253,7 +249,7 @@ _styles: >
 
 
       newsRoot.innerHTML = items.map(function(item) {
-        return renderNewsCard(item, item.fullDate);
+        return renderNewsCard(item, item.date);
       }).join('');
     };
 
