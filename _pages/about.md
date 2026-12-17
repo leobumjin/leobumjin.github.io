@@ -42,7 +42,7 @@ _styles: >
     <p class="home-profile-line">
       With a background in <strong>mathematics, computer science, and AI</strong> (B.S. in Mathematics and Software Engineering; M.S. in AI), I aim to develop AI systems that can <strong>reason reliably, revise their knowledge appropriately, and act consistently with evidence and constraints</strong>.
     </p>
-    <p class="home-profile-line"><strong>Research interests:</strong> Non-monotonic Reasoning, Belief Revision, Learning under Changing Knowledge, Interpretability, AI Safety</p>
+    <p class="home-profile-line"><strong>Research interests:</strong> [AI Safety] Non-monotonic Reasoning, Belief Revision, Learning under Changing Knowledge, Interpretability</p>
     <div class="home-contact-links">
       <a class="home-contact-link" href="https://www.linkedin.com/in/leobumjin/" target="_blank" rel="noreferrer">
         <img src="{{ '/assets/svg/linkedin.svg' | relative_url }}" alt="" aria-hidden="true">

@@ -9,6 +9,26 @@
     }
 },
 "items": [
+  {
+    "title": "Belief Maintenance under Retraction in Large Language Models",
+    "authors": "<strong>Bumjin Park</strong>, Jaesik Choi",
+    "venue": "International Conference on Learning Representations",
+    "date": "2027",
+    "chip": "ICLR",
+    "links": [
+      { "label": "Paper", "url": "https://openreview.net/forum?id=o1Y4xIlOo3" }
+    ]
+  },
+  {
+    "title": "Multi-Principal Authority Resolution in Large Language Models",
+    "authors": "<strong>Bumjin Park</strong>, Yonguk Park, Jongeun Baek, Yeonjea Kim, Jaesik Choi",
+    "venue": "International Conference on Learning Representations",
+    "date": "2027",
+    "chip": "ICLR",
+    "links": [
+      { "label": "Paper", "url": "https://openreview.net/forum?id=Y2R1fJKD5i" }
+    ]
+  },
 	{
 	  "title": "Lifted Representation Hypothesis in Language Models",
 	  "authors": "<strong>Bumjin Park</strong>, Jaesik Choi",

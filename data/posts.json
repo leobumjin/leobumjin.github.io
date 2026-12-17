@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "title": "Knowledge Conflict: Benchmarks and Algorithms by Type",
+      "date": "2026-12-05",
+      "media": "Research",
+      "tags": [
+        "Knowledge Conflict",
+        "Interpretability",
+        "LLM"
+      ],
+      "en_link": "technical_en/2026-12-05-knowledge-conflict-map.md"
+    },
+    {
       "title": "Modeling JEPA Transitions with Hamiltonian Dynamics",
       "date": "2026-10-30",
       "media": "Literature",

@@ -160,7 +160,7 @@ permalink: /work/
       return '<img src="' + escapeHtml(svgBasePath + iconFileName) + '" alt="' + escapeHtml(label) + '" loading="lazy">';
     }
 
-    function renderLinks(links, metadata, type) {
+    function renderLinks(links, metadata, type, textOnly) {
       if (!Array.isArray(links) || !links.length) return '';
       var linkMapping = metadata && metadata['link-mapping'] ? metadata['link-mapping'] : {};
       return links.map(function (link) {
@@ -175,7 +175,7 @@ permalink: /work/
           mappedIcon = findMappedIcon(linkMapping, 'Github');
         }
 
-        if (type === 'publication' && mappedIcon) {
+        if (type === 'publication' && mappedIcon && !textOnly) {
           var publicationThemeClass = iconThemeClass(mappedIcon);
           return '' +
             '<a class="work-link-icon' + publicationThemeClass + '" href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer" aria-label="' + escapeHtml(label) + '">' +
@@ -188,7 +188,7 @@ permalink: /work/
         var targetAttrs = link.sameTab ? '' : ' target="_blank" rel="noreferrer"';
         return '' +
           '<a class="work-link work-link-with-icon' + linkThemeClass + '" href="' + escapeHtml(url) + '"' + targetAttrs + '>' +
-            '<img class="work-link-inline-icon" src="' + escapeHtml(svgBasePath + iconName) + '" alt="" loading="lazy" aria-hidden="true">' +
+            (textOnly ? '' : '<img class="work-link-inline-icon" src="' + escapeHtml(svgBasePath + iconName) + '" alt="" loading="lazy" aria-hidden="true">') +
             '<span>' + escapeHtml(label) + '</span>' +
           '</a>';
       }).join('');
@@ -295,7 +295,7 @@ permalink: /work/
       return result;
     }
 
-    function renderItem(item, type, metadata) {
+    function renderItem(item, type, metadata, compactPublication) {
       var title = '';
       var kind = '';
       var meta = '';
@@ -309,7 +309,7 @@ permalink: /work/
       var chipStyle = '';
       var colorMapping = metadata && metadata['color-mapping'] ? metadata['color-mapping'] : {};
 
-      if (type === 'publication' && item.chip) {
+      if (type === 'publication' && item.chip && !compactPublication) {
         var chipConfig = findChipConfig(colorMapping, item.chip);
         var lightColor = '';
         var darkColor = '';
@@ -332,7 +332,16 @@ permalink: /work/
         }
       }
 
-      if (type === 'publication') {
+      if (compactPublication) {
+        title = item.title || '';
+        meta = item.authors || '';
+        metaHtml = renderAuthors(meta, item['authors-note']);
+        var venue = formatPublicationVenue(item.venue, item.date);
+        var venueLabel = /^(Journal|Conference|Thesis)$/.test(item.chip) ? venue || item.chip : item.chip || venue;
+        if (item.chip === 'PhilML@ICML') venueLabel = 'PhilML Workshop @ ICML';
+        compactMeta = '<span class="work-item-citation">' + escapeHtml(venueLabel) + '</span>' +
+          renderLinks(item.links, metadata, type, true);
+      } else if (type === 'publication') {
         title = item.title || '';
         meta = item.authors || '';
         metaHtml = renderAuthors(item.authors || '', item['authors-note'] || '');
@@ -382,11 +391,11 @@ permalink: /work/
         if (item.tools) {
           projectMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.tools) + '</span>');
         }
-        var projectActions = renderLinks(item.links, metadata, type);
+        var projectActions = renderLinks(item.links, metadata, type, true);
         if (projectActions) {
           projectMetaParts.push('<span class="work-item-inline-actions">' + projectActions + '</span>');
         }
-        compactMeta = projectMetaParts.join('<span class="work-item-pub-sep"> | </span>');
+        compactMeta = projectMetaParts.join('<span class="work-item-pub-sep"> · </span>');
         actions = '';
       } else if (type === 'experience') {
         title = item.title || '';
@@ -399,11 +408,11 @@ permalink: /work/
         if (item.focus) {
           expMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.focus) + '</span>');
         }
-        var expActions = renderLinks(item.links, metadata, type);
+        var expActions = renderLinks(item.links, metadata, type, true);
         if (expActions) {
           expMetaParts.push('<span class="work-item-inline-actions">' + expActions + '</span>');
         }
-        compactMeta = expMetaParts.join('<span class="work-item-pub-sep"> | </span>');
+        compactMeta = expMetaParts.join('<span class="work-item-pub-sep"> · </span>');
         actions = '';
       } else if (type === 'education') {
         title = item.institution || '';
@@ -416,8 +425,14 @@ permalink: /work/
         if (item.major || item.focus) {
           eduMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.major || item.focus) + '</span>');
         }
-        compactMeta = eduMetaParts.join('<span class="work-item-pub-sep"> | </span>');
+        compactMeta = eduMetaParts.join('<span class="work-item-pub-sep"> · </span>');
       }
+
+      var authorLine = meta ? '<p class="work-item-meta">' + (type === 'publication' ? metaHtml : escapeHtml(meta)) + '</p>' : '';
+      var detailLine = compactMeta ? '<p class="work-item-pub-meta">' + compactMeta + '</p>' : '';
+      var itemDetails = compactPublication
+        ? '<div class="work-item-publication-details">' + authorLine + detailLine + '</div>'
+        : authorLine + detailLine;
 
       return '' +
         '<article class="work-item is-compact' +
@@ -428,7 +443,7 @@ permalink: /work/
         '">' +
           '<div class="work-item-date-column">' +
             '<div class="work-item-date">' + escapeHtml(item.date || '') + '</div>' +
-            (type === 'publication' && item.chip ? '<div class="work-item-chips">' + chipHtml + '</div>' : '') +
+            (chipHtml ? '<div class="work-item-chips">' + chipHtml + '</div>' : '') +
           '</div>' +
           '<div class="work-item-main">' +
             '<div class="work-item-header">' +
@@ -436,8 +451,7 @@ permalink: /work/
               (type !== 'publication' && kind ? '<span class="work-item-kind">' + escapeHtml(kind) + '</span>' : '') +
               (type !== 'publication' && headerDate ? '<span class="work-item-header-date">' + escapeHtml(headerDate) + '</span>' : '') +
             '</div>' +
-            (meta ? '<p class="work-item-meta">' + (type === 'publication' ? metaHtml : escapeHtml(meta)) + '</p>' : '') +
-            (compactMeta ? '<p class="work-item-pub-meta">' + compactMeta + '</p>' : '') +
+            itemDetails +
             (summary ? '<p class="work-item-summary">' + escapeHtml(summary) + '</p>' : '') +
             (type === 'publication' ? '' : notes) +
           '</div>' +
@@ -462,6 +476,20 @@ permalink: /work/
           }
           if (!items.length) {
             root.innerHTML = '<p class="posts-archive-summary">No entries yet.</p>';
+            return;
+          }
+          if (section.id === 'work-publications-list') {
+            var publicationsByYear = new Map();
+            items.forEach(function (item) {
+              var year = String(item.date || '').trim();
+              if (!publicationsByYear.has(year)) publicationsByYear.set(year, []);
+              publicationsByYear.get(year).push(renderItem(item, section.type, metadata, true));
+            });
+            root.innerHTML = Array.from(publicationsByYear.keys()).sort().reverse().map(function (year) {
+              return '<div class="work-publication-year-group">' +
+                (year ? '<h3 class="work-publication-year">' + escapeHtml(year) + '</h3>' : '') +
+                publicationsByYear.get(year).join('') + '</div>';
+            }).join('');
             return;
           }
           root.innerHTML = items.map(function (item) {
