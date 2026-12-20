@@ -6,7 +6,7 @@ permalink: /project/
 
 <div class="project-page">
   <figure class="project-circuit">
-    <canvas id="project-circuit-board" width="900" height="340" role="img" aria-label="An autonomous argumentation circuit. Evidence emerges throughout the network. Solid lines carry support, dashed lines carry attacks, and withdrawals propagate in burgundy."></canvas>
+    <canvas id="project-circuit-board" width="900" height="340" role="img" aria-label="An autonomous argumentation circuit. Evidence emerges throughout the network. Black and burgundy signals travel through the circuit. Each node lights up in the color of the most recent signal it receives."></canvas>
   </figure>
   <div class="project-table-shell">
     <table class="project-table" aria-label="AI projects">
@@ -77,6 +77,7 @@ permalink: /project/
     var nodes = [];
     var edges = [];
     var states = [];
+    var receipts = [];
     var evaluation = [];
     var accepted = 1;
     var undecided = 0;
@@ -85,13 +86,20 @@ permalink: /project/
     var lastFrame = 0;
     var nextTick = 0;
     var frameIndex = -1;
-    var cycle = -1;
+    var contextSettled = true;
     var seed = Date.now() >>> 0;
     var dark = { ink: '#ececee', idle: '#56565e', paper: '#0a0b10', red: '#c45770' };
     var light = { ink: '#171719', idle: '#c7c7cd', paper: '#ffffff', red: '#91304e' };
-    var frameEnds = [3600, 7100, 10800, 14600, 18200];
-    var openingExtension = 2300;
-    var openingDuration = frameEnds[0] + openingExtension;
+    var signalWait = 310;
+    var signalTravel = 355;
+    var arrivalWait = 75;
+    var propagationStep = signalWait + signalTravel + arrivalWait;
+    var contextHold = 680;
+    var streams = [];
+    var nextStream = 0;
+    var preferRed = false;
+    var streamTravel = 520;
+    var streamRest = signalWait;
 
     function random() {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -121,7 +129,9 @@ permalink: /project/
 
     function connect(source, target, relation) {
       target[relation].push(source.id);
-      edges.push({ from: source.id, to: target.id, exception: relation === 'attacks', lane: edges.length % 4 });
+      var edge = { from: source.id, to: target.id, exception: relation === 'attacks', lane: edges.length % 4, delivered: -Infinity };
+      edges.push(edge);
+      return edge;
     }
 
     for (var row = 0; row < 5; row += 1) {
@@ -134,6 +144,7 @@ permalink: /project/
           supports: [], attacks: []
         });
         states.push({ active: false, withdrawn: false, changed: -Infinity });
+        receipts.push({ color: null, arrived: -Infinity });
       }
     }
 
@@ -164,8 +175,28 @@ permalink: /project/
       if (targets.length) connect(source, targets[Math.floor(random() * Math.min(3, targets.length))], 'attacks');
     });
 
-    var evidenceOrder = evidenceNodes.map(function (node) { return node.id; });
-    var frames = [[], [], [], [], []];
+    var contenders = ordinaryNodes.slice(0, 6);
+    var availableEvidence = evidenceNodes.slice();
+    var contests = [];
+    while (contenders.length >= 2 && availableEvidence.length >= 2) {
+      var left = contenders.shift();
+      var right = nearest(left, contenders)[0];
+      contenders.splice(contenders.indexOf(right), 1);
+
+      // Separate the opposing routes so both signals can be seen at once.
+      connect(left, right, 'attacks').lane = 0;
+      connect(right, left, 'attacks').lane = 3;
+
+      var againstLeft = nearest(left, availableEvidence)[0];
+      availableEvidence.splice(availableEvidence.indexOf(againstLeft), 1);
+      var againstRight = nearest(right, availableEvidence)[0];
+      availableEvidence.splice(availableEvidence.indexOf(againstRight), 1);
+      connect(againstLeft, left, 'attacks');
+      connect(againstRight, right, 'attacks');
+      contests.push([againstLeft.id, againstRight.id]);
+    }
+
+    var frames = [[]];
 
     function propagate(inputs) {
       var next = [];
@@ -196,12 +227,20 @@ permalink: /project/
         if (verdict === undecided && changed) return;
         var previous = states[id];
         var active = verdict === accepted;
+        var withdrawn = !active && (previous.active || previous.withdrawn) && !controlled.has(id);
+        if (active === previous.active && withdrawn === previous.withdrawn) return;
         states[id] = {
           active: active,
-          withdrawn: !active && (previous.active || previous.withdrawn) && !controlled.has(id),
-          changed: active === previous.active ? previous.changed : clock
+          withdrawn: withdrawn,
+          previousActive: previous.active,
+          previousWithdrawn: previous.withdrawn,
+          changed: clock
         };
+        if (active && !node.supports.length && !node.attacks.length) {
+          receiveSignal(id, controlled.has(id) ? 'red' : 'ink');
+        }
       });
+      return changed;
     }
 
     function fieldHeight(x, y) {
@@ -256,73 +295,173 @@ permalink: /project/
       return [start, [start[0], cornerY], [end[0], cornerY], end];
     }
 
-    function pulse(points, fraction) {
+    function drawSignal(points, fraction, tail, dotSize) {
       var lengths = points.slice(1).map(function (point, i) {
         return Math.abs(point[0] - points[i][0]) + Math.abs(point[1] - points[i][1]);
       });
-      var distance = fraction * lengths.reduce(function (total, length) { return total + length; }, 0);
-      for (var i = 0; i < lengths.length; i += 1) {
-        if (lengths[i] && distance <= lengths[i]) {
-          var part = distance / lengths[i];
-          context.fillRect(
-            points[i][0] + (points[i + 1][0] - points[i][0]) * part - 1.5,
-            points[i][1] + (points[i + 1][1] - points[i][1]) * part - 1.5,
-            3, 3
-          );
-          return;
+      var totalLength = lengths.reduce(function (total, length) { return total + length; }, 0);
+      var reach = fraction * totalLength;
+      var segmentStart = 0;
+      var nextDot = 3 + 4.5 * Math.max(0, Math.ceil(((tail || 0) * totalLength - 3) / 4.5));
+      var size = dotSize || 1.8;
+
+      lengths.forEach(function (length, i) {
+        if (!length || segmentStart >= reach) return;
+        var end = Math.min(segmentStart + length, reach);
+        while (nextDot <= end) {
+          var part = (nextDot - segmentStart) / length;
+          var x = points[i][0] + (points[i + 1][0] - points[i][0]) * part;
+          var y = points[i][1] + (points[i + 1][1] - points[i][1]) * part;
+          context.fillRect(x - size / 2, y - size / 2, size, size);
+          nextDot += 4.5;
         }
-        distance -= lengths[i];
+        segmentStart += length;
+      });
+    }
+
+    function signalColor(edge, active, withdrawn) {
+      if (edge.exception) return active ? 'red' : null;
+      if (withdrawn) return 'red';
+      return active ? 'ink' : null;
+    }
+
+    function settledSignal(edge) {
+      var source = states[edge.from];
+      if (clock - source.changed < signalWait + signalTravel) return null;
+      return signalColor(edge, source.active, source.withdrawn);
+    }
+
+    function receiveSignal(id, color) {
+      receipts[id] = { color: color, arrived: clock };
+    }
+
+    function transitionColor(edge, source) {
+      return signalColor(edge, source.active, source.withdrawn) || 'ink';
+    }
+
+    function updateDeliveries() {
+      var delay = reducedMotion.matches ? 0 : signalWait + signalTravel;
+      edges.forEach(function (edge) {
+        var source = states[edge.from];
+        if (source.changed === edge.delivered || clock - source.changed < delay) return;
+        edge.delivered = source.changed;
+        receiveSignal(edge.to, transitionColor(edge, source));
+      });
+    }
+
+    function updateStreams() {
+      if (reducedMotion.matches) {
+        streams = [];
+        return;
       }
+
+      streams = streams.filter(function (stream) {
+        var age = clock - stream.started;
+        if (age >= streamTravel && !stream.arrived) {
+          receiveSignal(stream.edge.to, stream.color);
+          stream.arrived = true;
+        }
+        if (age < streamTravel + streamRest) return true;
+        var outgoing = edges.filter(function (edge) {
+          return edge.from === stream.edge.to && !stream.visited.has(edge.to);
+        });
+        if (!outgoing.length || stream.visited.size >= 5) return false;
+        var unseen = outgoing.filter(function (edge) { return !receipts[edge.to].color; });
+        var routes = unseen.length ? unseen : outgoing;
+        stream.edge = routes[Math.floor(random() * routes.length)];
+        stream.color = settledSignal(stream.edge) || (stream.edge.exception ? 'red' : stream.color);
+        stream.visited.add(stream.edge.to);
+        stream.started = clock;
+        stream.arrived = false;
+        return true;
+      });
+
+      if (clock < nextStream || streams.length >= 4) return;
+      var free = edges.filter(function (edge) {
+        return (settledSignal(edge) || receipts[edge.from].color) &&
+          !streams.some(function (stream) { return stream.edge === edge; });
+      });
+      var unseen = free.filter(function (edge) { return !receipts[edge.to].color; });
+      var pool = unseen.length ? unseen : free;
+      var preferredColor = preferRed ? 'red' : 'ink';
+      var preferred = pool.filter(function (edge) { return settledSignal(edge) === preferredColor; });
+      var candidates = preferred.length ? preferred : pool;
+      if (!candidates.length) return;
+      var edge = candidates[Math.floor(random() * candidates.length)];
+      var color = settledSignal(edge) || (edge.exception ? 'red' : receipts[edge.from].color);
+      streams.push({ edge: edge, color: color, visited: new Set([edge.from, edge.to]), started: clock, arrived: false });
+      preferRed = !preferRed;
+      nextStream = clock + 570;
     }
 
     function draw() {
       var palette = document.documentElement.dataset.theme === 'dark' ? dark : light;
       context.clearRect(0, 0, view.width, view.height);
       drawField(palette);
-      var pulseDuration = clock < openingDuration ? 530 : 260;
       edges.forEach(function (edge) {
         var source = states[edge.from];
-        var target = states[edge.to];
-        var blocked = edge.exception ? source.active : source.withdrawn || target.withdrawn;
-        var color = blocked ? palette.red : source.active ? palette.ink : palette.idle;
+        var age = clock - source.changed;
+        var progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (age - signalWait) / signalTravel));
+        var previous = signalColor(edge, source.previousActive, source.previousWithdrawn);
+        var current = signalColor(edge, source.active, source.withdrawn);
         var points = linePoints(edge);
+
         context.beginPath();
         context.moveTo(points[0][0], points[0][1]);
         points.slice(1).forEach(function (point) { context.lineTo(point[0], point[1]); });
-        context.strokeStyle = color;
-        context.lineWidth = blocked || source.active ? 1 : 0.72;
-        var age = clock - source.changed;
-        var traveling = !reducedMotion.matches && (source.active || source.withdrawn) && age >= 0 && age < pulseDuration;
-        context.globalAlpha = blocked ? 0.68 : traveling ? 0.66 : source.active ? 0.27 : 0.24;
-        if (edge.exception || !traveling) context.setLineDash(edge.exception ? [3, 3.5] : [2, 2]);
+        context.strokeStyle = palette.idle;
+        context.lineWidth = 0.72;
+        context.globalAlpha = 0.5;
+        context.setLineDash(edge.exception ? [3, 3.5] : [2, 2]);
         context.stroke();
         context.setLineDash([]);
-        context.globalAlpha = 1;
 
-        if (traveling) {
-          context.fillStyle = color;
-          pulse(points, age / pulseDuration);
+        if (previous && progress < 1) {
+          context.fillStyle = palette[previous];
+          context.globalAlpha = previous === 'red' ? 0.76 : 0.46;
+          drawSignal(points, 1, progress);
         }
+        if (progress > 0 && progress < 1) {
+          var movingColor = transitionColor(edge, source);
+          context.fillStyle = palette[movingColor];
+          context.globalAlpha = movingColor === 'red' ? 0.76 : 0.65;
+          drawSignal(points, progress);
+        } else if (current && progress === 1) {
+          context.fillStyle = palette[current];
+          context.globalAlpha = current === 'red' ? 0.76 : 0.46;
+          drawSignal(points, 1);
+        }
+        context.globalAlpha = 1;
       });
 
+      streams.forEach(function (stream) {
+        var progress = (clock - stream.started) / streamTravel;
+        if (progress >= 1) return;
+        context.fillStyle = palette[stream.color];
+        context.globalAlpha = 0.85;
+        drawSignal(linePoints(stream.edge), progress, Math.max(0, progress - 0.23), 2.65);
+      });
+      context.globalAlpha = 1;
+
       nodes.forEach(function (node) {
-        var id = node.id;
-        var state = states[id];
+        var receipt = receipts[node.id];
         var position = project(node);
         var x = position[0];
         var y = position[1];
-        var isRed = state.withdrawn || (controlled.has(id) && state.active);
-        var color = isRed ? palette.red : state.active ? palette.ink : palette.idle;
+        var color = receipt.color ? palette[receipt.color] : palette.idle;
         var size = compact.matches ? 8 : 9;
         context.fillStyle = palette.paper;
         context.fillRect(x - size / 2, y - size / 2, size, size);
         context.strokeStyle = color;
         context.lineWidth = 1;
-        context.globalAlpha = isRed ? 1 : state.active ? 0.78 : 0.56;
+        context.globalAlpha = receipt.color === 'red' ? 1 : receipt.color ? 0.78 : 0.56;
         context.strokeRect(x - size / 2, y - size / 2, size, size);
-        if (state.active || state.withdrawn) {
+        if (receipt.color) {
+          var age = clock - receipt.arrived;
+          var charge = !reducedMotion.matches ? Math.max(0, 1 - age / signalWait) : 0;
+          var core = 3 + charge * 1.8;
           context.fillStyle = color;
-          context.fillRect(x - 1.5, y - 1.5, 3, 3);
+          context.fillRect(x - core / 2, y - core / 2, core, core);
         }
         context.globalAlpha = 1;
       });
@@ -337,33 +476,36 @@ permalink: /project/
       draw();
     }
 
+    function nextContext() {
+      frameIndex = (frameIndex + 1) % frames.length;
+      if (frameIndex === 0) {
+        var matchups = shuffle(contests).map(function (sides) { return shuffle(sides); });
+        var baseline = matchups.map(function (sides) { return sides[0]; });
+        frames = [baseline];
+        matchups.forEach(function (sides, index) {
+          var previous = frames[frames.length - 1];
+          var next = previous.slice();
+          next[index] = sides[1];
+          frames.push(next);
+        });
+        if (availableEvidence.length) frames[frames.length - 1].push(availableEvidence[0].id);
+      }
+      evaluation = [];
+    }
+
     function animate(now) {
-      clock += Math.min(64, now - (lastFrame || now));
+      clock += Math.min(64, now - (lastFrame || now)) * 0.45;
       lastFrame = now;
       if (clock >= nextTick) {
-        var cycleDuration = frameEnds[frameEnds.length - 1];
-        var cycleClock = Math.max(0, clock - openingExtension);
-        var nextCycle = Math.floor(cycleClock / cycleDuration);
-        if (nextCycle !== cycle) {
-          cycle = nextCycle;
-          evidenceOrder = shuffle(evidenceOrder);
-          frames = [
-            [],
-            [evidenceOrder[0], evidenceOrder[1]],
-            [evidenceOrder[1], evidenceOrder[2], evidenceOrder[3]],
-            [evidenceOrder[3], evidenceOrder[4]],
-            [evidenceOrder[5]]
-          ];
-        }
-        var nextFrame = frameEnds.findIndex(function (end) { return cycleClock % cycleDuration < end; });
-        if (nextFrame !== frameIndex) {
-          frameIndex = nextFrame;
-          evaluation = [];
-        }
-        propagate(frames[frameIndex]);
-        nextTick = clock + (clock < openingDuration ? 515 : 245);
+        if (contextSettled) nextContext();
+        contextSettled = !propagate(frames[frameIndex]);
+        nextTick = clock + (contextSettled ? contextHold : propagationStep);
+        updateDeliveries();
+        updateStreams();
         draw();
       } else if (!reducedMotion.matches) {
+        updateDeliveries();
+        updateStreams();
         draw();
       }
       window.requestAnimationFrame(animate);
