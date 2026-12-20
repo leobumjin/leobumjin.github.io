@@ -3,7 +3,7 @@
     {
       "title": "LLM Interpretability Research",
       "organization": "NYU Global AI Frontier Lab",
-      "organization_icon": "nyu.png",
+      "organization_icons": ["kaist.png", "nyu.png"],
       "tools": "Transformer Models, Activation Patching, LoRA",
       "summary": "Mechanistic interpretability of large language models to investigate bias representations.",
       "date": "Aug 2024 - Current",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "title": "Multi-agent Vulnerability Analysisw",
+      "title": "Multi-agent Vulnerability Analysis",
       "organization": "MBC",
       "organization_icon": "mbc.png",
       "tools": "LLM Agents, Multi-Agent Safety, Privacy Boundary Evaluation",

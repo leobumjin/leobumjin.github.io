@@ -19,6 +19,13 @@
       }
     })();
   </script>
+  <style>
+    html[data-theme='dark'] {
+      background-color: #08080c;
+      color-scheme: dark;
+    }
+  </style>
+  <link rel="preload" href="{{ '/assets/css/fonts/Lora-VariableFont_wght.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
   {% include scripts/jquery.html %}
   {% include scripts/mathjax.html %}
   {%- if page.redirect -%}
@@ -50,6 +57,10 @@
       inset: 0;
       pointer-events: none;
       z-index: -1;
+    }
+
+    html.transition body::before,
+    html.transition body::after {
       transition: opacity 700ms linear;
     }
 
@@ -72,8 +83,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body::before,
-      body::after {
+      html.transition body::before,
+      html.transition body::after {
         transition: none;
       }
     }
@@ -127,10 +138,6 @@
       transition: none;
     }
 
-    .nav-shell.nav-animate .nav-brand {
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
     .nav-brand:hover {
       text-decoration: none;
     }
@@ -142,11 +149,22 @@
     }
 
     .nav-brand-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45em;
+      white-space: nowrap;
       font-family: 'LoraLocal', 'AritaBuriKR', serif;
       font-size: 1.22rem;
       font-weight: 300;
       letter-spacing: -0.02em;
       color: var(--global-text-color);
+    }
+
+    .nav-brand-name-ko {
+      color: inherit;
+      font: inherit;
+      font-family: AppleMyungjo, Batang, serif;
+      letter-spacing: inherit;
     }
 
     .nav-menu-shell {

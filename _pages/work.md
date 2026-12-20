@@ -26,6 +26,12 @@ permalink: /work/
         <div class="work-list" id="work-publications-list">
           <p class="posts-archive-summary">Loading publications...</p>
         </div>
+        <details class="work-domestic-publications">
+          <summary>Korean Domestic Publications</summary>
+          <div class="work-list" id="work-domestic-publications-list">
+            <p class="posts-archive-summary">Loading Korean domestic publications...</p>
+          </div>
+        </details>
       </section>
 
       <section class="work-section" id="work-projects">
@@ -53,19 +59,6 @@ permalink: /work/
         <div class="work-list" id="work-education-list">
           <p class="posts-archive-summary">Loading education...</p>
         </div>
-        <details class="work-domestic-publications">
-          <summary>
-            <span class="work-domestic-summary-main">
-              <span class="work-domestic-badge" aria-hidden="true">KR</span>
-              <span class="work-domestic-label is-closed">Show Korean Domestic Papers</span>
-              <span class="work-domestic-label is-open">Hide Korean Domestic Papers</span>
-            </span>
-            <span class="work-domestic-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="work-list work-domestic-publications-list" id="work-domestic-publications-list">
-            <p class="posts-archive-summary">Loading Korean domestic publications...</p>
-          </div>
-        </details>
       </section>
     </div>
   </div>
@@ -160,7 +153,7 @@ permalink: /work/
       return '<img src="' + escapeHtml(svgBasePath + iconFileName) + '" alt="' + escapeHtml(label) + '" loading="lazy">';
     }
 
-    function renderLinks(links, metadata, type, textOnly) {
+    function renderLinks(links, metadata, type, presentation) {
       if (!Array.isArray(links) || !links.length) return '';
       var linkMapping = metadata && metadata['link-mapping'] ? metadata['link-mapping'] : {};
       return links.map(function (link) {
@@ -175,7 +168,7 @@ permalink: /work/
           mappedIcon = findMappedIcon(linkMapping, 'Github');
         }
 
-        if (type === 'publication' && mappedIcon && !textOnly) {
+        if (type === 'publication' && mappedIcon && !presentation) {
           var iconLabel = label === 'Drive' ? 'Google Drive' : label;
           var publicationThemeClass = iconThemeClass(mappedIcon);
           return '' +
@@ -186,11 +179,17 @@ permalink: /work/
 
         var iconName = mappedIcon || inferIconFromUrl(url);
         var linkThemeClass = iconThemeClass(iconName);
+        var resourceSource = type === 'project' && {
+          'youtube.svg': 'YouTube',
+          'github.svg': 'GitHub',
+          'google-drive.svg': 'Drive'
+        }[iconName];
         var targetAttrs = link.sameTab ? '' : ' target="_blank" rel="noreferrer"';
         return '' +
           '<a class="work-link work-link-with-icon' + linkThemeClass + '" href="' + escapeHtml(url) + '"' + targetAttrs + '>' +
-            (textOnly ? '' : '<img class="work-link-inline-icon" src="' + escapeHtml(svgBasePath + iconName) + '" alt="" loading="lazy" aria-hidden="true">') +
+            (presentation === 'text' ? '' : '<img class="work-link-inline-icon" src="' + escapeHtml(svgBasePath + iconName) + '" alt="" loading="lazy" aria-hidden="true">') +
             '<span>' + escapeHtml(label) + '</span>' +
+            (resourceSource && resourceSource !== label ? '<span class="work-project-resource-source">' + resourceSource + '</span>' : '') +
           '</a>';
       }).join('');
     }
@@ -303,7 +302,6 @@ permalink: /work/
       var metaHtml = '';
       var venueHtml = '';
       var detailLinks = '';
-      var paperLink;
       var compactMeta = '';
       var headerDate = '';
       var summary = '';
@@ -343,9 +341,7 @@ permalink: /work/
         var venueLabel = /^(Journal|Conference|Thesis)$/.test(item.chip) ? venue || item.chip : item.chip || venue;
         if (item.chip === 'PhilML@ICML') venueLabel = 'PhilML Workshop @ ICML';
         compactMeta = venueLabel ? '<span class="work-item-citation">' + escapeHtml(venueLabel) + '</span>' : '';
-        var publicationLinks = Array.isArray(item.links) ? item.links : [];
-        paperLink = publicationLinks.find(function (link) { return link.label === 'Paper' && link.url; });
-        detailLinks = renderLinks(publicationLinks.filter(function (link) { return link !== paperLink; }), metadata, type);
+        detailLinks = renderLinks(item.links, metadata, type, 'labeled-icons');
       } else if (type === 'publication') {
         title = item.title || '';
         meta = item.authors || '';
@@ -396,7 +392,7 @@ permalink: /work/
         if (item.tools) {
           projectMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.tools) + '</span>');
         }
-        detailLinks = renderLinks(item.links, metadata, type, true);
+        detailLinks = renderLinks(item.links, metadata, type);
         compactMeta = projectMetaParts.join('<span class="work-item-pub-sep"> · </span>');
         if (Array.isArray(item.phases)) {
           compactMeta += item.phases.map(function (phase) {
@@ -416,7 +412,7 @@ permalink: /work/
         if (item.focus) {
           expMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.focus) + '</span>');
         }
-        detailLinks = renderLinks(item.links, metadata, type, true);
+        detailLinks = renderLinks(item.links, metadata, type);
         compactMeta = expMetaParts.join('<span class="work-item-pub-sep"> · </span>');
         actions = '';
       } else if (type === 'education') {
@@ -433,26 +429,32 @@ permalink: /work/
         compactMeta = eduMetaParts.join('<span class="work-item-pub-sep"> · </span>');
       }
 
-      var organizationIcon = (type === 'project' || type === 'experience') && item.organization_icon
-        ? '<img class="work-item-organization-icon" src="{{ "/assets/img/organizations/" | relative_url }}' + escapeHtml(item.organization_icon) + '" alt="" width="16" height="16">'
-        : '';
+      var organizationIcons = '';
+      if (type === 'project' || type === 'experience') {
+        var iconFiles = item.organization_icons || (item.organization_icon ? [item.organization_icon] : []);
+        organizationIcons = iconFiles.map(function (iconFile) {
+          return '<img class="work-item-organization-icon" src="{{ "/assets/img/organizations/" | relative_url }}' +
+            escapeHtml(iconFile) + '" alt="" width="16" height="16">';
+        }).join('');
+      }
       var authorLine = meta ? '<p class="work-item-meta">' + (type === 'publication' ? metaHtml : escapeHtml(meta)) + '</p>' : '';
       var detailLine = compactMeta ? '<p class="work-item-pub-meta">' + compactMeta + '</p>' : '';
-      var linkLine = detailLinks ? '<div class="work-item-detail-links">' + detailLinks + '</div>' : '';
-      var publicationLinkLine = compactPublication && detailLinks
-        ? '<div class="work-item-publication-links">' + detailLinks + '</div>'
+      var hasTitleLinks = detailLinks && (type === 'project' || type === 'experience' || compactPublication);
+      var linkLine = detailLinks && !hasTitleLinks
+        ? '<div class="work-item-detail-links">' + detailLinks + '</div>'
         : '';
       var itemDetails = compactPublication
-        ? '<div class="work-item-publication-details">' + authorLine + publicationLinkLine + '</div>'
+        ? '<div class="work-item-publication-details">' + authorLine + '</div>'
         : authorLine + '<div class="work-item-details">' + detailLine + linkLine + '</div>';
 
       var titleContent = escapeHtml(title);
-      if (paperLink) {
-        var paperTarget = paperLink.sameTab ? '' : ' target="_blank" rel="noreferrer"';
-        titleContent = '<a class="work-item-paper-title" href="' + escapeHtml(paperLink.url) + '"' + paperTarget + '>' +
-          titleContent + '</a>';
+      if (organizationIcons) titleContent = organizationIcons + '<span>' + titleContent + '</span>';
+      var titleHeading = '<h2 class="work-item-title">' + titleContent + '</h2>';
+      if (hasTitleLinks) {
+        titleHeading = '<details class="work-title-links" name="work-title-links">' +
+          '<summary>' + titleHeading + '</summary>' +
+          '<div class="work-title-link-list">' + detailLinks + '</div></details>';
       }
-      if (organizationIcon) titleContent = organizationIcon + '<span>' + titleContent + '</span>';
 
       return '' +
         '<article class="work-item is-compact' +
@@ -467,9 +469,7 @@ permalink: /work/
           '</div>' +
           '<div class="work-item-main">' +
             '<div class="work-item-header">' +
-              '<h2 class="work-item-title">' +
-                titleContent +
-              '</h2>' +
+              titleHeading +
               (compactPublication ? detailLine : '') +
               (type !== 'publication' && kind ? '<span class="work-item-kind">' + escapeHtml(kind) + '</span>' : '') +
               (type !== 'publication' && headerDate ? '<span class="work-item-header-date">' + escapeHtml(headerDate) + '</span>' : '') +
@@ -495,6 +495,20 @@ permalink: /work/
       }
     }
 
+    document.addEventListener('click', function (event) {
+      var links = document.querySelector('.work-title-links[open]');
+      if (links && !links.contains(event.target)) links.open = false;
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var links = event.target.closest('.work-title-links[open]');
+      if (links) {
+        links.open = false;
+        links.querySelector('summary').focus();
+      }
+    });
+
     window.addEventListener('hashchange', scrollToPublication);
 
     sections.forEach(function (section) {
@@ -516,7 +530,7 @@ permalink: /work/
             root.innerHTML = '<p class="posts-archive-summary">No entries yet.</p>';
             return;
           }
-          if (section.id === 'work-publications-list') {
+          if (section.type === 'publication') {
             var publicationsByYear = new Map();
             items.forEach(function (item) {
               var year = String(item.date || '').trim();
@@ -528,7 +542,7 @@ permalink: /work/
                 (year ? '<h3 class="work-publication-year">' + escapeHtml(year) + '</h3>' : '') +
                 publicationsByYear.get(year).join('') + '</div>';
             }).join('');
-            scrollToPublication();
+            if (section.id === 'work-publications-list') scrollToPublication();
             return;
           }
           root.innerHTML = items.map(function (item) {

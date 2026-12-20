@@ -29,7 +29,7 @@ _styles: >
     </div>
     <div class="home-hero-copy">
       <p class="home-summary home-summary-subtle">
-        My research explores how large language models <strong>represent, reason over, and revise knowledge</strong>, with a particular focus on <strong>non-monotonic reasoning, belief revision, and learning under changing information</strong>. I study how models maintain or update their beliefs when evidence is introduced, contradicted, or retracted, and how they resolve conflicts among competing rules, constraints, and sources of information.
+        I study <strong>non-monotonic reasoning in AI</strong>, where a conclusion that was reasonable before may need to change as new information becomes available. My recent work asks how large language models revise their beliefs when new evidence arrives or earlier evidence is withdrawn.
       </p>
     </div>
 
@@ -37,12 +37,12 @@ _styles: >
 
   <section class="home-profile-meta" aria-label="Profile details">
     <p class="home-profile-line">
-      I combine <strong>formal approaches to knowledge representation and reasoning</strong> with empirical studies of language models, including <strong>interpretability and learning-based methods</strong>. My goal is to understand how models acquire and maintain structured knowledge, adapt to changing evidence, and make consistent decisions under conflicting information.
+      I draw on <strong>knowledge representation and belief revision</strong> to specify how models should respond to changes in information. I use controlled experiments and interpretability methods to study how models actually respond. My goal is to build AI systems that can revise conclusions when the evidence warrants it and retain conclusions that remain supported.
     </p>
     <p class="home-profile-line">
-      With a background in <strong>mathematics, computer science, and AI</strong> (B.S. in Mathematics and Software Engineering; M.S. in AI), I aim to develop AI systems that can <strong>reason reliably, revise their knowledge appropriately, and act consistently with evidence and constraints</strong>.
+      My background is in mathematics, computer science, and AI (B.S. in Mathematics and Software Engineering; M.S. in AI).
     </p>
-    <p class="home-profile-line"><strong>Research interests:</strong> [AI Safety] Non-monotonic Reasoning, Belief Revision, Learning under Changing Knowledge, Interpretability</p>
+    <p class="home-profile-line"><strong>Research interests:</strong> Non-monotonic reasoning, belief revision, and LLM interpretability.</p>
     <div class="home-contact-links">
       <a class="home-contact-link" href="https://www.linkedin.com/in/leobumjin/" target="_blank" rel="noreferrer">
         <img src="{{ '/assets/svg/linkedin.svg' | relative_url }}" alt="" aria-hidden="true">
