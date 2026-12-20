@@ -176,10 +176,11 @@ permalink: /work/
         }
 
         if (type === 'publication' && mappedIcon && !textOnly) {
+          var iconLabel = label === 'Drive' ? 'Google Drive' : label;
           var publicationThemeClass = iconThemeClass(mappedIcon);
           return '' +
-            '<a class="work-link-icon' + publicationThemeClass + '" href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer" aria-label="' + escapeHtml(label) + '">' +
-              renderPublicationIcon(mappedIcon, label) +
+            '<a class="work-link-icon' + publicationThemeClass + '" href="' + escapeHtml(url) + '" target="_blank" rel="noreferrer" aria-label="' + escapeHtml(iconLabel) + '" title="' + escapeHtml(iconLabel) + '">' +
+              renderPublicationIcon(mappedIcon, iconLabel) +
             '</a>';
         }
 
@@ -301,6 +302,8 @@ permalink: /work/
       var meta = '';
       var metaHtml = '';
       var venueHtml = '';
+      var detailLinks = '';
+      var paperLink;
       var compactMeta = '';
       var headerDate = '';
       var summary = '';
@@ -339,8 +342,10 @@ permalink: /work/
         var venue = formatPublicationVenue(item.venue, item.date);
         var venueLabel = /^(Journal|Conference|Thesis)$/.test(item.chip) ? venue || item.chip : item.chip || venue;
         if (item.chip === 'PhilML@ICML') venueLabel = 'PhilML Workshop @ ICML';
-        compactMeta = '<span class="work-item-citation">' + escapeHtml(venueLabel) + '</span>' +
-          renderLinks(item.links, metadata, type, true);
+        compactMeta = venueLabel ? '<span class="work-item-citation">' + escapeHtml(venueLabel) + '</span>' : '';
+        var publicationLinks = Array.isArray(item.links) ? item.links : [];
+        paperLink = publicationLinks.find(function (link) { return link.label === 'Paper' && link.url; });
+        detailLinks = renderLinks(publicationLinks.filter(function (link) { return link !== paperLink; }), metadata, type);
       } else if (type === 'publication') {
         title = item.title || '';
         meta = item.authors || '';
@@ -391,11 +396,14 @@ permalink: /work/
         if (item.tools) {
           projectMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.tools) + '</span>');
         }
-        var projectActions = renderLinks(item.links, metadata, type, true);
-        if (projectActions) {
-          projectMetaParts.push('<span class="work-item-inline-actions">' + projectActions + '</span>');
-        }
+        detailLinks = renderLinks(item.links, metadata, type, true);
         compactMeta = projectMetaParts.join('<span class="work-item-pub-sep"> · </span>');
+        if (Array.isArray(item.phases)) {
+          compactMeta += item.phases.map(function (phase) {
+            return '<span class="work-item-phase">' + escapeHtml(phase.label) +
+              ' <span class="work-item-pub-sep">·</span> ' + escapeHtml(phase.date.replace(' - ', '–')) + '</span>';
+          }).join('');
+        }
         actions = '';
       } else if (type === 'experience') {
         title = item.title || '';
@@ -408,10 +416,7 @@ permalink: /work/
         if (item.focus) {
           expMetaParts.push('<span class="work-item-venue-label">' + escapeHtml(item.focus) + '</span>');
         }
-        var expActions = renderLinks(item.links, metadata, type, true);
-        if (expActions) {
-          expMetaParts.push('<span class="work-item-inline-actions">' + expActions + '</span>');
-        }
+        detailLinks = renderLinks(item.links, metadata, type, true);
         compactMeta = expMetaParts.join('<span class="work-item-pub-sep"> · </span>');
         actions = '';
       } else if (type === 'education') {
@@ -428,11 +433,26 @@ permalink: /work/
         compactMeta = eduMetaParts.join('<span class="work-item-pub-sep"> · </span>');
       }
 
+      var organizationIcon = (type === 'project' || type === 'experience') && item.organization_icon
+        ? '<img class="work-item-organization-icon" src="{{ "/assets/img/organizations/" | relative_url }}' + escapeHtml(item.organization_icon) + '" alt="" width="16" height="16">'
+        : '';
       var authorLine = meta ? '<p class="work-item-meta">' + (type === 'publication' ? metaHtml : escapeHtml(meta)) + '</p>' : '';
       var detailLine = compactMeta ? '<p class="work-item-pub-meta">' + compactMeta + '</p>' : '';
+      var linkLine = detailLinks ? '<div class="work-item-detail-links">' + detailLinks + '</div>' : '';
+      var publicationLinkLine = compactPublication && detailLinks
+        ? '<div class="work-item-publication-links">' + detailLinks + '</div>'
+        : '';
       var itemDetails = compactPublication
-        ? '<div class="work-item-publication-details">' + authorLine + detailLine + '</div>'
-        : authorLine + detailLine;
+        ? '<div class="work-item-publication-details">' + authorLine + publicationLinkLine + '</div>'
+        : authorLine + '<div class="work-item-details">' + detailLine + linkLine + '</div>';
+
+      var titleContent = escapeHtml(title);
+      if (paperLink) {
+        var paperTarget = paperLink.sameTab ? '' : ' target="_blank" rel="noreferrer"';
+        titleContent = '<a class="work-item-paper-title" href="' + escapeHtml(paperLink.url) + '"' + paperTarget + '>' +
+          titleContent + '</a>';
+      }
+      if (organizationIcon) titleContent = organizationIcon + '<span>' + titleContent + '</span>';
 
       return '' +
         '<article class="work-item is-compact' +
@@ -447,7 +467,10 @@ permalink: /work/
           '</div>' +
           '<div class="work-item-main">' +
             '<div class="work-item-header">' +
-              '<h2 class="work-item-title">' + escapeHtml(title) + '</h2>' +
+              '<h2 class="work-item-title">' +
+                titleContent +
+              '</h2>' +
+              (compactPublication ? detailLine : '') +
               (type !== 'publication' && kind ? '<span class="work-item-kind">' + escapeHtml(kind) + '</span>' : '') +
               (type !== 'publication' && headerDate ? '<span class="work-item-header-date">' + escapeHtml(headerDate) + '</span>' : '') +
             '</div>' +

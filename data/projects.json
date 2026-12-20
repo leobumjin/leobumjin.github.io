@@ -1,35 +1,24 @@
 {
   "items": [
     {
-      "title": "Multi-agent Vulnerability Analysis (MBC)",
-      "organization": "MBC",
-      "tools": "LLM Agents, Multi-Agent Safety, Privacy Boundary Evaluation",
-      "summary": "Multi-agent vulnerability research featured on MBC, examining how privacy violations emerge and spread through agent collaboration.",
-      "date": "Oct, 2026",
+      "title": "LLM Interpretability Research",
+      "organization": "NYU Global AI Frontier Lab",
+      "organization_icon": "nyu.png",
+      "tools": "Transformer Models, Activation Patching, LoRA",
+      "summary": "Mechanistic interpretability of large language models to investigate bias representations.",
+      "date": "Aug 2024 - Current",
       "highlights": [
-        "Built a synthetic testbed to study information-use boundaries under goal pressure in multi-agent systems.",
-        "Traced information access, use, and propagation across agent conversations and decisions."
+        "Studying bias representation in large language models through neuron- and circuit-level analysis.",
+        "Collaborating with researchers at the NYU Global AI Frontier Lab co-directed by Yann LeCun and Kyunghyun Cho."
       ],
       "links": [
-        { "label": "MBC Broadcast", "url": "https://youtu.be/BdfQ0XvuVI8?t=114" },
-        { "label": "GitHub", "url": "https://github.com/leobumjin/multiagent-darkweb-safety" }
-      ]
-    },
-    {
-      "title": "POSCO Factory Agent Project",
-      "organization": "POSCO",
-      "tools": "Time-series Vector DB, LLM Agents, Process Signal Representation",
-      "summary": "Building an agent-readable representation layer for large-scale industrial process signals.",
-      "date": "Jun 2026 - Present",
-      "highlights": [
-        "Started a factory-agent project for large-scale process signal understanding.",
-        "Building a time-series vector database so agents can retrieve and reason over industrial process signals.",
-        "Designing representations that make high-dimensional factory signals accessible to LLM-based agents."
+        { "label": "Lab", "url": "https://www.nyu.edu/research/research-centers-and-institutes/global-ai-frontier-lab.html" }
       ]
     },
     {
       "title": "Agentic Vulnerability Analysis in AI Agents (Project Leader)",
       "organization": "KBS Insight (Technical Advisor)",
+      "organization_icon": "kbs.png",
       "tools": "LLM Agents, Prompt Injection Evaluation, XAI, Multi-Agent Analysis",
       "summary": "National broadcast collaboration on LLM agent vulnerability analysis.",
       "date": "Mar 2026",
@@ -45,17 +34,64 @@
       ]
     },
     {
-      "title": "LLM Interpretability Research",
-      "organization": "NYU Global AI Frontier Lab",
-      "tools": "Transformer Models, Activation Patching, LoRA",
-      "summary": "Mechanistic interpretability of large language models to investigate bias representations.",
-      "date": "Aug 2024 - Current",
+      "title": "Multi-agent Vulnerability Analysisw",
+      "organization": "MBC",
+      "organization_icon": "mbc.png",
+      "tools": "LLM Agents, Multi-Agent Safety, Privacy Boundary Evaluation",
+      "summary": "Multi-agent vulnerability research featured on MBC, examining how privacy violations emerge and spread through agent collaboration.",
+      "date": "Oct, 2026",
       "highlights": [
-        "Studying bias representation in large language models through neuron- and circuit-level analysis.",
-        "Collaborating with researchers at the NYU Global AI Frontier Lab co-directed by Yann LeCun and Kyunghyun Cho."
+        "Built a synthetic testbed to study information-use boundaries under goal pressure in multi-agent systems.",
+        "Traced information access, use, and propagation across agent conversations and decisions."
       ],
       "links": [
-        { "label": "Lab", "url": "https://www.nyu.edu/research/research-centers-and-institutes/global-ai-frontier-lab.html" }
+        { "label": "MBC Broadcast", "url": "https://youtu.be/BdfQ0XvuVI8?t=114" },
+        { "label": "GitHub", "url": "https://github.com/leobumjin/multiagent-darkweb-safety" }
+      ]
+    },
+    {
+      "title": "POSCO Factory Agent Project",
+      "organization": "POSCO",
+      "organization_icon": "posco.png",
+      "tools": "Time-series Vector DB, LLM Agents, Process Signal Representation",
+      "summary": "Building an agent-readable representation layer for large-scale industrial process signals.",
+      "date": "Jun 2026 - Present",
+      "highlights": [
+        "Started a factory-agent project for large-scale process signal understanding.",
+        "Building a time-series vector database so agents can retrieve and reason over industrial process signals.",
+        "Designing representations that make high-dimensional factory signals accessible to LLM-based agents."
+      ]
+    },
+    {
+      "title": "AI for Cosmetic Composition",
+      "organization": "Kolmar",
+      "organization_icon": "kolmar.png",
+      "date": "2023 - 2027",
+      "phases": [
+        {
+          "label": "Phase 3",
+          "date": "Dec 2026 - May 2027"
+        },
+        {
+          "label": "Phase 2",
+          "date": "Nov 2024 - May 2025",
+          "summary": "A web-based AI service for cosmetic composition design and property inference.",
+          "highlights": [
+            "Advanced AlchemyNet with domain knowledge for cosmetic property prediction.",
+            "Built a deployable interface for composition design and physicochemical inference.",
+            "Submitted one journal paper and one conference paper under review."
+          ]
+        },
+        {
+          "label": "Phase 1",
+          "date": "Aug 2023 - Mar 2024",
+          "summary": "Neural modeling of cosmetic formulations and explainable latent spaces.",
+          "highlights": [
+            "Developed AlchemyNet, a neural model inspired by alchemical formulation structure.",
+            "Predicted viscosity, pH, density, hardness, and related physicochemical properties.",
+            "Designed explainable embedding spaces connecting chemical composition with sensory attributes."
+          ]
+        }
       ]
     },
     {
@@ -72,30 +108,6 @@
       ],
       "links": [
         { "label": "Video", "url": "https://www.youtube.com/watch?v=ikDsH2F9gYE" }
-      ]
-    },
-    {
-      "title": "AI for Cosmetic Composition (Phase 2)",
-      "organization": "Kolmar",
-      "tools": "Transformer, Node.js",
-      "summary": "A web-based AI service for cosmetic composition design and property inference.",
-      "date": "Nov 2024 - May 2025",
-      "highlights": [
-        "Advanced AlchemyNet with domain knowledge for cosmetic property prediction.",
-        "Built a deployable interface for composition design and physicochemical inference.",
-        "Submitted one journal paper and one conference paper under review."
-      ]
-    },
-    {
-      "title": "AI for Cosmetic Composition (Phase 1)",
-      "organization": "Kolmar",
-      "tools": "Transformer, Python, Scikit-learn, Pandas, Visualization Libraries",
-      "summary": "Neural modeling of cosmetic formulations and explainable latent spaces.",
-      "date": "Aug 2023 - Mar 2024",
-      "highlights": [
-        "Developed AlchemyNet, a neural model inspired by alchemical formulation structure.",
-        "Predicted viscosity, pH, density, hardness, and related physicochemical properties.",
-        "Designed explainable embedding spaces connecting chemical composition with sensory attributes."
       ]
     },
     {

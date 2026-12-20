@@ -860,58 +860,123 @@ html[data-theme='dark'] .work-item-chip {
   font-weight: 400;
 }
 
-@media (max-width: 640px) {
-  #work-publications-list .work-item-publication-details {
-    display: block;
-    font-size: 0.8rem;
-    line-height: 1.5;
+#work-publications-list .work-item-title {
+  font-size: clamp(0.95rem, 1.9vw, 1.08rem);
+}
 
-    .work-item-meta,
-    .work-item-pub-meta {
-      display: inline;
-      font-size: inherit;
-      line-height: inherit;
+#work-publications-list {
+  .work-item-header,
+  .work-item-publication-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 0.9rem;
+  }
+
+  .work-item-header .work-item-pub-meta {
+    grid-column: 2;
+    max-inline-size: clamp(7rem, 24vw, 16rem);
+    margin: 0;
+    text-align: end;
+  }
+
+  .work-item-publication-details {
+    margin-top: 0.28rem;
+    font-size: var(--work-list-meta-size);
+
+    .work-item-meta {
+      grid-column: 1;
+      margin: 0;
+      color: var(--global-text-color-light);
     }
 
-    .work-item-meta + .work-item-pub-meta {
-      margin-inline-start: 0.55rem;
+    .work-item-meta strong {
+      color: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  .work-item-publication-links {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.3rem;
+  }
+}
+
+.work-item-paper-title {
+  border-radius: 0.18rem;
+  color: inherit;
+  font: inherit;
+
+  &,
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    box-shadow: 0 0 0 0.16rem color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+#work-publications-list .work-item-publication-links {
+  .work-link-icon {
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--global-text-color-light);
+    vertical-align: middle;
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+      color: var(--global-theme-color);
     }
 
-    .work-item-pub-meta .work-link {
-      margin-inline-start: 0.45rem;
+    &:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
+
+  .work-link {
+    padding: 0;
+    border: 0;
+    color: var(--global-text-color-light);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+
+    span {
+      color: inherit;
+      font: inherit;
     }
   }
 }
 
-.work-item-publication-details {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.2rem 1rem;
-  margin-top: 0.28rem;
-}
+:is(#work-publications-list, #work-projects-list, #work-experiences-list, #work-education-list) {
+  --work-list-meta-size: clamp(0.8rem, 1.7vw, 0.9rem);
 
-#work-publications-list :is(.work-item-meta, .work-item-pub-meta) {
-  font-size: clamp(0.8rem, 1.7vw, 0.9rem);
-}
+  :is(.work-item-meta, .work-item-pub-meta, .work-item-date, .work-item-header-date) {
+    font-size: var(--work-list-meta-size);
+  }
 
-#work-publications-list .work-item-meta {
-  color: var(--global-text-color-light);
-  font-style: normal;
-}
+  .work-item-pub-meta :is(.work-item-inline-org, .work-item-venue-label, .work-item-year-label, .work-item-pub-part) {
+    font-size: inherit;
+  }
 
-#work-publications-list .work-item-meta strong {
-  color: inherit;
-  font-weight: inherit;
-}
-
-#work-publications-list .work-item-pub-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 0.75rem;
-  margin: 0;
+  @media (max-width: 640px) {
+    --work-list-meta-size: 0.8rem;
+  }
 }
 
 #work-publications-list .work-item-citation {
@@ -940,7 +1005,65 @@ html[data-theme='dark'] .work-item-chip {
   .work-item .work-item-pub-meta {
     margin-top: 0.28rem;
     color: var(--global-text-color-light);
-    font-size: clamp(0.8rem, 1.7vw, 0.9rem);
+  }
+
+  .work-item-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+  }
+
+  .work-item-detail-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    margin-inline-start: auto;
+    font-size: var(--work-list-meta-size);
+
+    .work-link,
+    .work-link span {
+      font-size: inherit;
+      font-weight: 400;
+    }
+
+    .work-link {
+      color: var(--global-text-color-light);
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .work-item .work-item-pub-meta:has(.work-item-phase) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+
+    > .work-item-inline-org {
+      font: inherit;
+    }
+  }
+
+  .work-item-phase {
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid var(--global-divider-color);
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+
+    .work-item-pub-sep {
+      font: inherit;
+    }
+  }
+
+  .work-item-venue-label {
+    color: inherit;
   }
 
   .work-item-inline-org {
@@ -954,17 +1077,13 @@ html[data-theme='dark'] .work-item-chip {
 
   @media (min-width: 901px) {
     .work-item {
-      grid-template-columns: 8rem minmax(0, 1fr);
+      grid-template-columns: 10rem minmax(0, 1fr);
+      column-gap: 0.75rem;
       align-items: baseline;
     }
 
     .work-item-date-column {
       display: block;
-    }
-
-    .work-item-date {
-      font-size: 0.86rem;
-      white-space: normal;
     }
 
     .work-item-header-date {
@@ -981,6 +1100,28 @@ html[data-theme='dark'] .work-item-chip {
 .work-item-inline-org {
   color: var(--global-text-color);
   font-style: italic;
+}
+
+.work-item-title:has(> .work-item-organization-icon) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.work-item-title > .work-item-organization-icon {
+  display: block;
+  flex: none;
+  align-self: start;
+  margin-block-start: 0.17em;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.15rem;
+  background-color: #fff;
+  object-fit: contain;
+}
+
+.work-item-title > .work-item-organization-icon:is([src$="/mbc.png"], [src$="/kaist.png"]) {
+  width: 2.2rem;
 }
 
 .work-item.is-project .work-item-pub-meta,

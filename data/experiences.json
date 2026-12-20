@@ -13,7 +13,7 @@
     {
       "title": "Conditional HER2 Antibody Generation",
       "organization": "AinB Bio Company",
-      "focus": "ESM energy modeling, and GPT-based generation (Guidance and RL)",
+      "focus": "ESM & GPT",
       "date": "Jul 2026",
       "highlights": [
         "Built a conditional antibody-generation pipeline combining ESM-based surrogate scoring with ZymCTRL."
@@ -25,7 +25,8 @@
     },
     {
       "title": "Visiting Research Scholar",
-      "organization": "NYU Global AI Frontier Lab 🗽",
+      "organization": "NYU Global AI Frontier Lab",
+      "organization_icon": "nyu.png",
       "focus": "Mechanistic interpretability and bias in LLMs.",
       "date": "Aug 2024 - Oct 2024",
       "highlights": [
@@ -40,6 +41,7 @@
     {
       "title": "Teaching Assistant",
       "organization": "KAIST AI",
+      "organization_icon": "kaist.png",
       "focus": "Time Series, Deep Learning, and AI Colloquium.",
       "date": "Sep 2023 - Jun 2026",
       "highlights": [
@@ -52,6 +54,7 @@
     {
       "title": "Lab Representative",
       "organization": "SAILAB, KAIST AI",
+      "organization_icon": "kaist.png",
       "focus": "Research organization and student coordination.",
       "date": "Sep 2023 - Aug 2024",
       "highlights": [
@@ -66,6 +69,7 @@
     {
       "title": "GPU Server Management",
       "organization": "SAILAB, KAIST AI",
+      "organization_icon": "kaist.png",
       "focus": "Linux, Docker, and research infrastructure management.",
       "date": "Jan 2022 - Dec 2024",
       "highlights": [
