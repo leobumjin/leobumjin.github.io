@@ -62,10 +62,10 @@ serve_og_meta: true
       <a class="project-main" itemprop="url" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/" aria-labelledby="mpaguard-title">
         {% include figures/project-authority.html %}
         <h2 id="mpaguard-title" itemprop="name"><span>MPAGuard{{ project_arrow }}</span></h2>
-        <p itemprop="description">Whose rule should an AI agent follow when two people disagree?</p>
+        <p itemprop="description">The agent checks whose rules apply, then follows the highest-priority person among them.</p>
       </a>
-      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example" hidden>Can the agent send a voice message in August?{{ project_arrow }}</a>
-      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#agentdojo" hidden>What changes when the executor checks each proposed action?{{ project_arrow }}</a>
+      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example" hidden>Why can the person ranked second decide whether to send a message?{{ project_arrow }}</a>
+      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#guarantee" hidden>When do conflicting rules yield a unique decision?{{ project_arrow }}</a>
       <div class="project-links">
         <span class="project-venue">
           <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
