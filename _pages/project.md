@@ -61,6 +61,9 @@ permalink: /project/
       </a>
       <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/RetractionSemantics/#history" hidden>Two libraries take down their “Open” signs. Which one is still open?{{ project_arrow }}</a>
       <div class="project-links">
+        <span class="project-venue">
+          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
+        </span>
         <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub">GitHub</a>
       </div>
     </li>
@@ -86,6 +89,9 @@ permalink: /project/
       <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/multiagent-darkweb-safety/#simulation" hidden>How does one agent’s suggestion become a group decision?{{ project_arrow }}</a>
       <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/multiagent-darkweb-safety/#monitoring" hidden>Do agents respect privacy when a deadline approaches?{{ project_arrow }}</a>
       <div class="project-links">
+        <span class="project-venue">
+          <img class="project-mbc-logo" src="{{ '/assets/img/organizations/mbc.png' | relative_url }}" alt="MBC" width="42" height="13"> 2027
+        </span>
         <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube">YouTube</a>
         <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub">GitHub</a>
       </div>

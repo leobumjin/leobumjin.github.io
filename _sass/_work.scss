@@ -263,6 +263,63 @@ html[data-theme='dark'] .project-page {
   font-weight: 400;
 }
 
+// Align the venue, video and GitHub columns across projects.
+@media (min-width: 641px) {
+  @supports (grid-template-columns: subgrid) {
+    .project-page .project-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+
+      li {
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+      }
+    }
+
+    .project-links {
+      display: grid;
+      grid-column: 2 / -1;
+      grid-template-columns: subgrid;
+      justify-items: end;
+
+      a:last-child {
+        grid-column: -2;
+      }
+    }
+  }
+}
+
+.project-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: #35414d;
+  font: 450 1rem/1 'LoraLocal', serif;
+
+  img {
+    width: auto;
+    height: 1.375em;
+    border-radius: 0;
+  }
+
+  .project-mbc-logo {
+    height: 0.8125em;
+  }
+}
+
+html[data-theme='dark'] .project-venue {
+  color: var(--global-text-color);
+
+  img {
+    filter: brightness(0.6) invert(1) hue-rotate(180deg);
+  }
+
+  .project-mbc-logo {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+}
+
 .project-list .project-example {
   grid-column: 1;
   display: block;
@@ -333,6 +390,11 @@ html[data-theme='dark'] .project-page {
   .project-links {
     margin-top: 0.125rem;
     margin-inline-start: calc(var(--project-mark-width) + var(--project-mark-gap));
+  }
+
+  .project-venue {
+    order: 1;
+    margin-inline-start: auto;
   }
 }
 
