@@ -2,6 +2,10 @@
 layout: default
 title: AI Projects
 permalink: /project/
+description: Explore CDR Dataset, RetractionSemantics, MPAGuard and Multi-Agent Dark-Web Safety through interactive examples, research papers and code.
+keywords: AI agents, nonmonotonic reasoning, alignment, MPAGuard, multi-principal authority resolution, RetractionSemantics, CDR Dataset
+canonical_url: https://leobumjin.github.io/project/
+serve_og_meta: true
 ---
 
 <div class="project-page">
@@ -52,6 +56,24 @@ permalink: /project/
           <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
         </span>
         <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub" title="View code on GitHub">{{ github_mark }}</a>
+      </div>
+    </li>
+    <li itemscope itemtype="https://schema.org/SoftwareSourceCode">
+      <a class="project-main" itemprop="url" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/" aria-labelledby="mpaguard-title">
+        {% include figures/project-authority.html %}
+        <h2 id="mpaguard-title" itemprop="name"><span>MPAGuard{{ project_arrow }}</span></h2>
+        <p itemprop="description">Whose rule should an AI agent follow when two people disagree?</p>
+      </a>
+      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example" hidden>Can the agent send a voice message in August?{{ project_arrow }}</a>
+      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#agentdojo" hidden>What changes when the executor checks each proposed action?{{ project_arrow }}</a>
+      <div class="project-links">
+        <span class="project-venue">
+          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
+        </span>
+        <a itemprop="citation" href="https://openreview.net/forum?id=Y2R1fJKD5i" aria-label="MPAGuard paper on OpenReview" title="Multi-Principal Authority Resolution in Large Language Models">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v5h5M8 11h8M8 15h8M8 18h5"/></svg>
+        </a>
+        <a itemprop="codeRepository" href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution" aria-label="MPAGuard on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
     <li>
