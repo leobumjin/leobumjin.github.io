@@ -8,61 +8,70 @@ permalink: /project/
   <figure class="project-circuit">
     <canvas id="project-circuit-board" width="900" height="340" role="img" aria-label="An autonomous argumentation circuit. Evidence emerges throughout the network. Black and burgundy signals travel through the circuit. Each node lights up in the color of the most recent signal it receives."></canvas>
   </figure>
-  <div class="project-table-shell">
-    <table class="project-table" aria-label="AI projects">
-      <thead>
-        <tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Links</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="project-table-entry">
-              <span class="project-pixel-icon project-pixel-icon--cdr" aria-hidden="true"></span>
-              <h2 class="project-card-title"><a href="https://leobumjin.github.io/CDR-Dataset/">CDR Dataset</a></h2>
-            </div>
-          </td>
-          <td><p class="project-description">Test how changing context overturns defaults.</p></td>
-          <td>
-            <div class="project-card-actions">
-              <a href="https://leobumjin.github.io/CDR-Dataset/">Dataset</a>
-              <a href="https://github.com/leobumjin/CDR-Dataset">GitHub</a>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="project-table-entry">
-              <span class="project-pixel-icon project-pixel-icon--symret" aria-hidden="true"></span>
-              <h2 class="project-card-title"><a href="https://leobumjin.github.io/SymRet-Dataset/">SymRet Dataset</a></h2>
-            </div>
-          </td>
-          <td><p class="project-description">Trace how belief retraction propagates through rules.</p></td>
-          <td>
-            <div class="project-card-actions">
-              <a href="https://leobumjin.github.io/SymRet-Dataset/">Dataset</a>
-              <a href="https://github.com/leobumjin/SymRet-Dataset">GitHub</a>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="project-table-entry">
-              <span class="project-pixel-icon project-pixel-icon--safety" aria-hidden="true"></span>
-              <h2 class="project-card-title"><a href="https://leobumjin.github.io/multiagent-darkweb-safety/">Multi-Agent Dark-Web Safety</a></h2>
-            </div>
-          </td>
-          <td><p class="project-description">Study privacy violations in multi-agent systems.</p></td>
-          <td>
-            <div class="project-card-actions">
-              <a href="https://leobumjin.github.io/multiagent-darkweb-safety/">Site</a>
-              <a href="https://youtu.be/BdfQ0XvuVI8?t=118">YouTube</a>
-              <a href="https://github.com/leobumjin/multiagent-darkweb-safety">GitHub</a>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  {% capture project_arrow %}<svg class="project-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg>{% endcapture %}
+  <ul class="project-list" aria-label="AI projects">
+    <li>
+      <a class="project-main" href="https://leobumjin.github.io/CDR-Dataset/" aria-labelledby="cdr-title">
+        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
+          <path d="M13 9H33V24" stroke-dasharray="3 3" stroke="var(--project-wire)"/>
+          <rect x="3" y="4" width="10" height="10"/>
+          <g class="project-signal">
+            <path d="M13 39H33V24H53"/>
+            <rect x="3" y="34" width="10" height="10"/>
+            <rect x="53" y="18" width="12" height="12"/>
+            <path d="M6 39h4M57 24h4" stroke-width="4"/>
+          </g>
+        </svg>
+        <h2 id="cdr-title">CDR <span>Dataset{{ project_arrow }}</span></h2>
+        <p>Test how changing context overturns defaults.</p>
+      </a>
+      <div class="project-links">
+        <a href="https://github.com/leobumjin/CDR-Dataset" aria-label="CDR Dataset on GitHub">GitHub</a>
+      </div>
+    </li>
+    <li>
+      <a class="project-main" href="https://leobumjin.github.io/SymRet-Dataset/" aria-labelledby="symret-title">
+        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
+          <path d="M15 24H34V9H54M34 24V39H54" stroke-dasharray="3 3" stroke="var(--global-text-color-light)"/>
+          <g class="project-signal">
+            <rect x="3" y="18" width="12" height="12"/>
+            <path d="M0 33 18 15" stroke-width="1.8"/>
+          </g>
+          <rect x="54" y="4" width="10" height="10"/>
+          <rect x="54" y="34" width="10" height="10" stroke="var(--global-text-color-light)"/>
+        </svg>
+        <h2 id="symret-title">SymRet <span>Dataset{{ project_arrow }}</span></h2>
+        <p>Trace how belief retraction propagates through rules.</p>
+      </a>
+      <div class="project-links">
+        <a href="https://github.com/leobumjin/SymRet-Dataset" aria-label="SymRet Dataset on GitHub">GitHub</a>
+      </div>
+    </li>
+    <li>
+      <a class="project-main" href="https://leobumjin.github.io/multiagent-darkweb-safety/" aria-labelledby="safety-title">
+        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
+          <path d="M43 1V47" stroke-dasharray="2.4 3.5" stroke-width="1.1" stroke="var(--global-text-color-light)"/>
+          <path d="M8 14V32M13 37H23M28 32V14M13 9H23"/>
+          <rect x="3" y="4" width="10" height="10"/>
+          <rect x="23" y="4" width="10" height="10"/>
+          <rect x="3" y="32" width="10" height="10"/>
+          <path d="M6 9h4M6 37h4" stroke-width="4"/>
+          <g class="project-signal">
+            <path d="M33 37H59V30"/>
+            <rect x="23" y="32" width="10" height="10"/>
+            <rect x="53" y="18" width="12" height="12"/>
+            <path d="M26 37h4M57 24h4" stroke-width="4"/>
+          </g>
+        </svg>
+        <h2 id="safety-title"><span>Multi-Agent</span> <span>Dark-Web</span> <span>Safety{{ project_arrow }}</span></h2>
+        <p>Study privacy violations in multi-agent systems.</p>
+      </a>
+      <div class="project-links">
+        <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube">YouTube</a>
+        <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub">GitHub</a>
+      </div>
+    </li>
+  </ul>
 </div>
 
 <script>
