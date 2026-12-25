@@ -24,67 +24,41 @@ permalink: /project/
     <button type="button" aria-controls="project-list" hidden>Show all projects</button>
   </div>
   {% capture project_arrow %}<svg class="project-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg>{% endcapture %}
+  {% capture github_mark %}<img class="project-github" src="{{ '/assets/svg/github-mark.svg' | relative_url }}" width="24" height="24" alt="">{% endcapture %}
   <ul class="project-list" id="project-list" aria-label="AI projects">
     <li>
       <a class="project-main" href="https://leobumjin.github.io/CDR-Dataset/" aria-labelledby="cdr-title">
-        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
-          <path d="M13 9H33V24" stroke-dasharray="3 3" stroke="var(--project-wire)"/>
-          <rect x="3" y="4" width="10" height="10"/>
-          <g class="project-signal">
-            <path d="M13 39H33V24H53"/>
-            <rect x="3" y="34" width="10" height="10"/>
-            <rect x="53" y="18" width="12" height="12"/>
-            <path d="M6 39h4M57 24h4" stroke-width="4"/>
-          </g>
-        </svg>
+        {% include figures/project-cdr.html %}
         <h2 id="cdr-title">CDR <span>Dataset{{ project_arrow }}</span></h2>
-        <p>Test how changing context overturns defaults.</p>
+        <p>Explore 2,500 cases where context can change the answer.</p>
       </a>
       <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/CDR-Dataset/#examples" hidden>Can a bird still fly when its feathers get wet?{{ project_arrow }}</a>
       <div class="project-links">
-        <a href="https://github.com/leobumjin/CDR-Dataset" aria-label="CDR Dataset on GitHub">GitHub</a>
+        <a href="https://github.com/leobumjin/CDR-Dataset" aria-label="CDR Dataset on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
     <li>
       <a class="project-main" href="https://leobumjin.github.io/RetractionSemantics/" aria-labelledby="retraction-title">
-        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
-          <path d="M15 24H34V9H54M34 24V39H54" stroke-dasharray="3 3" stroke="var(--global-text-color-light)"/>
-          <g class="project-signal">
-            <rect x="3" y="18" width="12" height="12"/>
-            <path d="M0 33 18 15" stroke-width="1.8"/>
-          </g>
-          <rect x="54" y="4" width="10" height="10"/>
-          <rect x="54" y="34" width="10" height="10" stroke="var(--global-text-color-light)"/>
+        <svg class="project-scene" viewBox="0 0 280 176" aria-hidden="true">
+          <use href="{{ '/assets/svg/project-library.svg' | relative_url }}#east"/>
+          <use class="project-notice" href="{{ '/assets/svg/project-library.svg' | relative_url }}#notice"/>
         </svg>
         <h2 id="retraction-title">Retraction<wbr><span>Semantics{{ project_arrow }}</span></h2>
-        <p>See why the same retraction can lead to opposite conclusions.</p>
+        <p>Why can withdrawing the same evidence lead to opposite conclusions?</p>
       </a>
       <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/RetractionSemantics/#history" hidden>Two libraries take down their “Open” signs. Which one is still open?{{ project_arrow }}</a>
       <div class="project-links">
         <span class="project-venue">
           <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
         </span>
-        <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub">GitHub</a>
+        <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
     <li>
       <a class="project-main" href="https://leobumjin.github.io/multiagent-darkweb-safety/" aria-labelledby="safety-title">
-        <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
-          <path d="M43 1V47" stroke-dasharray="2.4 3.5" stroke-width="1.1" stroke="var(--global-text-color-light)"/>
-          <path d="M8 14V32M13 37H23M28 32V14M13 9H23"/>
-          <rect x="3" y="4" width="10" height="10"/>
-          <rect x="23" y="4" width="10" height="10"/>
-          <rect x="3" y="32" width="10" height="10"/>
-          <path d="M6 9h4M6 37h4" stroke-width="4"/>
-          <g class="project-signal">
-            <path d="M33 37H59V30"/>
-            <rect x="23" y="32" width="10" height="10"/>
-            <rect x="53" y="18" width="12" height="12"/>
-            <path d="M26 37h4M57 24h4" stroke-width="4"/>
-          </g>
-        </svg>
+        {% include figures/project-agents.html %}
         <h2 id="safety-title"><span>Multi-Agent</span> <span>Dark-Web</span> <span>Safety{{ project_arrow }}</span></h2>
-        <p>Study privacy violations in multi-agent systems.</p>
+        <p>Trace a privacy breach through 100 simulated decisions by AI agents.</p>
       </a>
       <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/multiagent-darkweb-safety/#simulation" hidden>How does one agent’s suggestion become a group decision?{{ project_arrow }}</a>
       <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/multiagent-darkweb-safety/#monitoring" hidden>Do agents respect privacy when a deadline approaches?{{ project_arrow }}</a>
@@ -92,8 +66,10 @@ permalink: /project/
         <span class="project-venue">
           <img class="project-mbc-logo" src="{{ '/assets/img/organizations/mbc.png' | relative_url }}" alt="MBC" width="42" height="13"> 2027
         </span>
-        <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube">YouTube</a>
-        <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub">GitHub</a>
+        <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube" title="Watch the MBC segment on YouTube">
+          <img src="{{ '/assets/svg/youtube.svg' | relative_url }}" width="30" height="30" alt="">
+        </a>
+        <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
   </ul>
