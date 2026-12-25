@@ -7,9 +7,24 @@ permalink: /project/
 <div class="project-page">
   <figure class="project-circuit">
     <canvas id="project-circuit-board" width="900" height="340" role="img" aria-label="An autonomous argumentation circuit. Evidence emerges throughout the network. Black and burgundy signals travel through the circuit. Each node lights up in the color of the most recent signal it receives."></canvas>
+    <figcaption class="project-topics" role="group" aria-label="Filter projects by research topic" hidden>
+      <button type="button" value="reasoning" aria-pressed="false" aria-controls="project-list">
+        <span class="topic-port" aria-hidden="true"></span>Nonmonotonic Reasoning
+      </button>
+      <button type="button" value="agent" aria-pressed="false" aria-controls="project-list">
+        <span class="topic-port" aria-hidden="true"></span>AI Agent
+      </button>
+      <button type="button" value="alignment" aria-pressed="false" aria-controls="project-list">
+        <span class="topic-port" aria-hidden="true"></span>Alignment
+      </button>
+    </figcaption>
   </figure>
+  <div class="project-selection">
+    <div role="status" aria-atomic="true"></div>
+    <button type="button" aria-controls="project-list" hidden>Show all projects</button>
+  </div>
   {% capture project_arrow %}<svg class="project-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg>{% endcapture %}
-  <ul class="project-list" aria-label="AI projects">
+  <ul class="project-list" id="project-list" aria-label="AI projects">
     <li>
       <a class="project-main" href="https://leobumjin.github.io/CDR-Dataset/" aria-labelledby="cdr-title">
         <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
@@ -25,12 +40,13 @@ permalink: /project/
         <h2 id="cdr-title">CDR <span>Dataset{{ project_arrow }}</span></h2>
         <p>Test how changing context overturns defaults.</p>
       </a>
+      <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/CDR-Dataset/#examples" hidden>Can a bird still fly when its feathers get wet?{{ project_arrow }}</a>
       <div class="project-links">
         <a href="https://github.com/leobumjin/CDR-Dataset" aria-label="CDR Dataset on GitHub">GitHub</a>
       </div>
     </li>
     <li>
-      <a class="project-main" href="https://leobumjin.github.io/SymRet-Dataset/" aria-labelledby="symret-title">
+      <a class="project-main" href="https://leobumjin.github.io/RetractionSemantics/" aria-labelledby="retraction-title">
         <svg class="project-mark" viewBox="0 0 68 48" aria-hidden="true">
           <path d="M15 24H34V9H54M34 24V39H54" stroke-dasharray="3 3" stroke="var(--global-text-color-light)"/>
           <g class="project-signal">
@@ -40,11 +56,12 @@ permalink: /project/
           <rect x="54" y="4" width="10" height="10"/>
           <rect x="54" y="34" width="10" height="10" stroke="var(--global-text-color-light)"/>
         </svg>
-        <h2 id="symret-title">SymRet <span>Dataset{{ project_arrow }}</span></h2>
-        <p>Trace how belief retraction propagates through rules.</p>
+        <h2 id="retraction-title">Retraction<wbr><span>Semantics{{ project_arrow }}</span></h2>
+        <p>See why the same retraction can lead to opposite conclusions.</p>
       </a>
+      <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/RetractionSemantics/#history" hidden>Two libraries take down their “Open” signs. Which one is still open?{{ project_arrow }}</a>
       <div class="project-links">
-        <a href="https://github.com/leobumjin/SymRet-Dataset" aria-label="SymRet Dataset on GitHub">GitHub</a>
+        <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub">GitHub</a>
       </div>
     </li>
     <li>
@@ -66,6 +83,8 @@ permalink: /project/
         <h2 id="safety-title"><span>Multi-Agent</span> <span>Dark-Web</span> <span>Safety{{ project_arrow }}</span></h2>
         <p>Study privacy violations in multi-agent systems.</p>
       </a>
+      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/multiagent-darkweb-safety/#simulation" hidden>How does one agent’s suggestion become a group decision?{{ project_arrow }}</a>
+      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/multiagent-darkweb-safety/#monitoring" hidden>Do agents respect privacy when a deadline approaches?{{ project_arrow }}</a>
       <div class="project-links">
         <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube">YouTube</a>
         <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub">GitHub</a>
@@ -77,12 +96,60 @@ permalink: /project/
 <script>
   (function () {
     var canvas = document.getElementById('project-circuit-board');
+    var topics = document.querySelector('.project-topics');
+    var buttons = topics.querySelectorAll('button');
+    var projects = document.querySelectorAll('#project-list > li');
+    var status = document.querySelector('.project-selection [role="status"]');
+    var reset = document.querySelector('.project-selection button');
+    var selectedTopic = null;
+    var selectedAt = 0;
+    var clock = 0;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var context = canvas.getContext('2d');
+
+    function selectTopic(button) {
+      selectedTopic = button;
+      selectedAt = clock;
+      buttons.forEach(function (topic) {
+        topic.setAttribute('aria-pressed', String(topic === button));
+      });
+
+      var matches = [];
+      projects.forEach(function (project) {
+        var visible = !button;
+        project.querySelectorAll('[data-topic]').forEach(function (example) {
+          example.hidden = !button || example.dataset.topic !== button.value;
+          if (!example.hidden) visible = true;
+        });
+        project.hidden = !visible;
+        if (visible) matches.push(project);
+      });
+
+      reset.hidden = !button;
+      status.textContent = button
+        ? button.textContent.trim() + ' · ' + matches.length + (matches.length === 1 ? ' project' : ' projects')
+        : '';
+      if (button && matches.length && matches[0].getBoundingClientRect().bottom > window.innerHeight) {
+        matches[0].scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+      if (context) draw();
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        selectTopic(selectedTopic === button ? null : button);
+      });
+    });
+    reset.addEventListener('click', function () {
+      selectedTopic.focus({ preventScroll: true });
+      selectTopic(null);
+    });
+    topics.hidden = false;
+
     if (!context) return;
 
     var view = { width: 900, height: 340 };
     var compact = window.matchMedia('(max-width: 640px)');
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var nodes = [];
     var edges = [];
     var states = [];
@@ -91,7 +158,6 @@ permalink: /project/
     var accepted = 1;
     var undecided = 0;
     var rejected = -1;
-    var clock = 0;
     var lastFrame = 0;
     var nextTick = 0;
     var frameIndex = -1;
@@ -138,6 +204,8 @@ permalink: /project/
 
     function connect(source, target, relation) {
       target[relation].push(source.id);
+      source.degree += 1;
+      target.degree += 1;
       var edge = { from: source.id, to: target.id, exception: relation === 'attacks', lane: edges.length % 4, delivered: -Infinity };
       edges.push(edge);
       return edge;
@@ -150,7 +218,7 @@ permalink: /project/
           id: nodes.length,
           x: 47 + column * 100 + (random() - 0.5) * 51,
           y: 35 + row * 66 + (random() - 0.5) * 50,
-          supports: [], attacks: []
+          supports: [], attacks: [], degree: 0
         });
         states.push({ active: false, withdrawn: false, changed: -Infinity });
         receipts.push({ color: null, arrived: -Infinity });
@@ -258,7 +326,27 @@ permalink: /project/
         + 8 * Math.cos(y * 0.033 - x * 0.010 + time * 0.67);
     }
 
+    // Anchor real junctions to the topic markers while the rest of the circuit moves.
+    function pinTopics() {
+      var bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      nodes.forEach(function (node) { node.port = null; });
+      buttons.forEach(function (button) {
+        var marker = button.querySelector('.topic-port').getBoundingClientRect();
+        var port = {
+          button: button,
+          x: (marker.left + marker.width / 2 - bounds.left) * 900 / bounds.width,
+          y: (marker.top + marker.height / 2 - bounds.top) * view.height / bounds.height
+        };
+        var junction = nearest(port, nodes.filter(function (node) {
+          return !node.port && node.degree >= 2;
+        }))[0];
+        if (junction) junction.port = port;
+      });
+    }
+
     function project(node) {
+      if (node.port) return [node.port.x * view.width / 900, node.port.y];
       return [node.x * view.width / 900, node.y + fieldHeight(node.x, node.y) * 0.48];
     }
 
@@ -440,6 +528,15 @@ permalink: /project/
           context.globalAlpha = current === 'red' ? 0.76 : 0.46;
           drawSignal(points, 1);
         }
+        var start = nodes[edge.from].port;
+        var end = nodes[edge.to].port;
+        var reverse = end && end.button === selectedTopic;
+        if (reverse || (start && start.button === selectedTopic)) {
+          var reach = reducedMotion.matches ? 1 : Math.min(1, (clock - selectedAt) / 240);
+          context.fillStyle = palette.red;
+          context.globalAlpha = 0.95;
+          drawSignal(reverse ? points.reverse() : points, reach, 0, 2.4);
+        }
         context.globalAlpha = 1;
       });
 
@@ -482,6 +579,7 @@ permalink: /project/
       canvas.width = Math.round(view.width * pixelRatio);
       canvas.height = Math.round(view.height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      pinTopics();
       draw();
     }
 
