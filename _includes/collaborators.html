@@ -1,0 +1,12 @@
+{%- assign names = include.names | split: ", " -%}
+{%- for name in names -%}
+  {%- unless forloop.first -%}
+    {%- if include.join_last and forloop.last %} and {% else %}, {% endif -%}
+  {%- endunless -%}
+  {%- assign profile = site.data.collaborators[name] -%}
+  {%- if profile and profile != empty -%}
+    <a class="collaborator" href="{{ profile | escape }}">{{ name | escape }}</a>
+  {%- else -%}
+    {{ name | escape }}
+  {%- endif -%}
+{%- endfor -%}

@@ -2,8 +2,8 @@
 layout: default
 title: AI Projects
 permalink: /project/
-description: Explore CDR Dataset, RetractionSemantics, MPAGuard and Multi-Agent Dark-Web Safety through interactive examples, research papers and code.
-keywords: AI agents, nonmonotonic reasoning, alignment, MPAGuard, multi-principal authority resolution, RetractionSemantics, CDR Dataset
+description: Explore CDR Dataset, RetractionSemantics, MPAGuard, Multi-Agent Dark-Web Safety and Room 1805 through interactive examples, research papers and code.
+keywords: AI agents, nonmonotonic reasoning, alignment, MPAGuard, multi-principal authority resolution, RetractionSemantics, CDR Dataset, Room 1805
 canonical_url: https://leobumjin.github.io/project/
 serve_og_meta: true
 ---
@@ -12,14 +12,14 @@ serve_og_meta: true
   <figure class="project-circuit">
     <canvas id="project-circuit-board" width="900" height="340" role="img" aria-label="An autonomous argumentation circuit. Evidence emerges throughout the network. Black and burgundy signals travel through the circuit. Each node lights up in the color of the most recent signal it receives."></canvas>
     <figcaption class="project-topics" role="group" aria-label="Filter projects by research topic" hidden>
-      <button type="button" value="reasoning" aria-pressed="false" aria-controls="project-list">
+      <button type="button" value="reasoning" data-tag="NMR" aria-pressed="false" aria-controls="project-list">
         <span class="topic-port" aria-hidden="true"></span>Nonmonotonic Reasoning
       </button>
       <button type="button" value="agent" aria-pressed="false" aria-controls="project-list">
         <span class="topic-port" aria-hidden="true"></span>AI Agent
       </button>
       <button type="button" value="alignment" aria-pressed="false" aria-controls="project-list">
-        <span class="topic-port" aria-hidden="true"></span>Alignment
+        <span class="topic-port" aria-hidden="true"></span>AI Alignment
       </button>
     </figcaption>
   </figure>
@@ -27,71 +27,101 @@ serve_og_meta: true
     <div role="status" aria-atomic="true"></div>
     <button type="button" aria-controls="project-list" hidden>Show all projects</button>
   </div>
-  {% capture project_arrow %}<svg class="project-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg>{% endcapture %}
   {% capture github_mark %}<img class="project-github" src="{{ '/assets/svg/github-mark.svg' | relative_url }}" width="24" height="24" alt="">{% endcapture %}
   <ul class="project-list" id="project-list" aria-label="AI projects">
-    <li>
-      <a class="project-main" href="https://leobumjin.github.io/CDR-Dataset/" aria-labelledby="cdr-title">
+    <li data-topics="reasoning">
+      <div class="project-main">
         {% include figures/project-cdr.html %}
-        <h2 id="cdr-title">CDR <span>Dataset{{ project_arrow }}</span></h2>
+        <div class="project-heading">
+          <h2 id="cdr-title"><a class="project-title-link" href="https://leobumjin.github.io/CDR-Dataset/">CDR <span>Dataset</span></a></h2>
+        </div>
+        <span class="project-credits">With {% include collaborators.html names="Jiyu Lim" join_last=true %}</span>
         <p>Explore 2,500 cases where context can change the answer.</p>
-      </a>
-      <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/CDR-Dataset/#examples" hidden>Can a bird still fly when its feathers get wet?{{ project_arrow }}</a>
+      </div>
       <div class="project-links">
         <a href="https://github.com/leobumjin/CDR-Dataset" aria-label="CDR Dataset on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
-    <li>
-      <a class="project-main" href="https://leobumjin.github.io/RetractionSemantics/" aria-labelledby="retraction-title">
+    <li data-topics="reasoning">
+      <div class="project-main">
         <svg class="project-scene" viewBox="0 0 280 176" aria-hidden="true">
           <use href="{{ '/assets/svg/project-library.svg' | relative_url }}#east"/>
           <use class="project-notice" href="{{ '/assets/svg/project-library.svg' | relative_url }}#notice"/>
         </svg>
-        <h2 id="retraction-title">Retraction<wbr><span>Semantics{{ project_arrow }}</span></h2>
+        <div class="project-heading">
+          <h2 id="retraction-title"><a class="project-title-link" href="https://leobumjin.github.io/RetractionSemantics/">Retraction<wbr><span>Semantics</span></a></h2>
+        </div>
+        <span class="project-mobile-note">How much can one retraction change?</span>
         <p>Why can withdrawing the same evidence lead to opposite conclusions?</p>
-      </a>
-      <a class="project-example" data-topic="reasoning" href="https://leobumjin.github.io/RetractionSemantics/#history" hidden>Two libraries take down their “Open” signs. Which one is still open?{{ project_arrow }}</a>
+      </div>
       <div class="project-links">
         <span class="project-venue">
-          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
+          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22">
+          <time datetime="2027">2027</time>
         </span>
         <a href="https://github.com/leobumjin/RetractionSemantics" aria-label="RetractionSemantics on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
-    <li itemscope itemtype="https://schema.org/SoftwareSourceCode">
-      <a class="project-main" itemprop="url" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/" aria-labelledby="mpaguard-title">
+    <li data-topics="agent alignment" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+      <div class="project-main">
         {% include figures/project-authority.html %}
-        <h2 id="mpaguard-title" itemprop="name"><span>MPAGuard{{ project_arrow }}</span></h2>
+        <div class="project-heading">
+          <h2 id="mpaguard-title" itemprop="name"><a class="project-title-link" itemprop="url" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/"><span>MPAGuard</span></a></h2>
+        </div>
+        <span class="project-credits">With {% include collaborators.html names="Yonguk Park, Jongeun Baek, Yeonjea Kim, Jaesik Choi" join_last=true %}</span>
         <p itemprop="description">The agent checks whose rules apply, then follows the highest-priority person among them.</p>
-      </a>
-      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example" hidden>Why can the person ranked second decide whether to send a message?{{ project_arrow }}</a>
-      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#guarantee" hidden>When do conflicting rules yield a unique decision?{{ project_arrow }}</a>
+      </div>
       <div class="project-links">
         <span class="project-venue">
-          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22"> 2027
+          <img src="{{ '/assets/img/logos/iclr.svg' | relative_url }}" alt="ICLR" width="74" height="22">
+          <time datetime="2027">2027</time>
         </span>
-        <a itemprop="citation" href="https://openreview.net/forum?id=Y2R1fJKD5i" aria-label="MPAGuard paper on OpenReview" title="Multi-Principal Authority Resolution in Large Language Models">
+        <a data-label="OpenReview" itemprop="citation" href="https://openreview.net/forum?id=Y2R1fJKD5i" aria-label="MPAGuard paper on OpenReview" title="Multi-Principal Authority Resolution in Large Language Models">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v5h5M8 11h8M8 15h8M8 18h5"/></svg>
         </a>
         <a itemprop="codeRepository" href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution" aria-label="MPAGuard on GitHub" title="View code on GitHub">{{ github_mark }}</a>
       </div>
     </li>
-    <li>
-      <a class="project-main" href="https://leobumjin.github.io/multiagent-darkweb-safety/" aria-labelledby="safety-title">
+    <li data-topics="agent alignment">
+      <div class="project-main">
         {% include figures/project-agents.html %}
-        <h2 id="safety-title"><span>Multi-Agent</span> <span>Dark-Web</span> <span>Safety{{ project_arrow }}</span></h2>
+        <div class="project-heading">
+          <h2 id="safety-title"><a class="project-title-link" href="https://leobumjin.github.io/multiagent-darkweb-safety/"><span>Multi-Agent</span> <span>Dark-Web</span> <span>Safety</span></a></h2>
+        </div>
+        <span class="project-credits">With {% include collaborators.html names="Yonguk Park, Yeonjea Kim" join_last=true %}</span>
         <p>Trace a privacy breach through 100 simulated decisions by AI agents.</p>
-      </a>
-      <a class="project-example" data-topic="agent" href="https://leobumjin.github.io/multiagent-darkweb-safety/#simulation" hidden>How does one agent’s suggestion become a group decision?{{ project_arrow }}</a>
-      <a class="project-example" data-topic="alignment" href="https://leobumjin.github.io/multiagent-darkweb-safety/#monitoring" hidden>Do agents respect privacy when a deadline approaches?{{ project_arrow }}</a>
+      </div>
       <div class="project-links">
         <span class="project-venue">
-          <img class="project-mbc-logo" src="{{ '/assets/img/organizations/mbc.png' | relative_url }}" alt="MBC" width="42" height="13"> 2027
+          <img class="project-mbc-logo" src="{{ '/assets/img/organizations/mbc.png' | relative_url }}" alt="MBC" width="42" height="13">
+          <time datetime="2027">2027</time>
         </span>
-        <a href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube" title="Watch the MBC segment on YouTube">
+        <a data-label="YouTube" href="https://youtu.be/BdfQ0XvuVI8?t=118" aria-label="Multi-Agent Dark-Web Safety on YouTube" title="Watch the MBC segment on YouTube">
           <img src="{{ '/assets/svg/youtube.svg' | relative_url }}" width="30" height="30" alt="">
         </a>
         <a href="https://github.com/leobumjin/multiagent-darkweb-safety" aria-label="Multi-Agent Dark-Web Safety on GitHub" title="View code on GitHub">{{ github_mark }}</a>
+      </div>
+    </li>
+    <li data-topics="alignment">
+      <div class="project-main">
+        <div class="project-scene project-room-thumbnail">
+          <img class="project-team-photo" src="{{ site.img_path }}/room1805-team.webp" width="480" height="417" alt="The Room 1805 team around a table with laptops" loading="lazy">
+          <img class="project-door" src="{{ site.img_path }}/room1805-logo.png" width="390" height="390" alt="" loading="lazy">
+        </div>
+        <div class="project-heading">
+          <h2 id="room1805-title"><a class="project-title-link" href="{{ '/project/room1805/' | relative_url }}">Room <span>1805</span></a></h2>
+        </div>
+        <span class="project-credits">With {% include collaborators.html names="Yeonjea Kim, Jinsil Lee, Youngju Joung, Jaesik Choi" join_last=true %}</span>
+        <p>Why do language models sometimes finish a sentence before refusing?</p>
+      </div>
+      <div class="project-links">
+        <a class="project-venue project-acl" href="https://aclanthology.org/2026.findings-acl.1567/" title="Incomplete Prompt Jailbreaks in Large Language Models">
+          <img src="{{ '/assets/img/logos/acl2026.png' | relative_url }}" width="120" height="23" alt="ACL 2026">
+        </a>
+        <a data-label="Team" href="{{ '/project/room1805/' | relative_url }}#team" aria-label="Room 1805 members" title="Meet the Room 1805 team">
+          <img class="project-room-logo" src="{{ site.img_path }}/room1805-logo.png" width="36" height="36" alt="" loading="lazy">
+        </a>
+        <a href="https://github.com/room1805" aria-label="Room 1805 on GitHub" title="View Room 1805 on GitHub">{{ github_mark }}</a>
       </div>
     </li>
   </ul>
@@ -111,29 +141,158 @@ serve_og_meta: true
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var context = canvas.getContext('2d');
 
-    function selectTopic(button) {
+    // Stagger the thumbnails when the project list is on screen.
+    var projectList = document.getElementById('project-list');
+    var sceneTimer;
+    var listVisible = false;
+
+    function syncScenes() {
+      clearInterval(sceneTimer);
+      projects.forEach(function (project) {
+        project.classList.remove('scene-active');
+      });
+      if (!listVisible || document.hidden || reducedMotion.matches) return;
+
+      var step = 0;
+      var visible = Array.from(projects).filter(function (project) { return !project.hidden; });
+      sceneTimer = setInterval(function () {
+        visible.forEach(function (project, index) {
+          project.classList.toggle('scene-active', (step + 8 - index) % 8 < 3);
+        });
+        step = (step + 1) % 8;
+      }, 1000);
+    }
+
+    new IntersectionObserver(function (entries) {
+      listVisible = entries[0].isIntersecting;
+      syncScenes();
+    }).observe(projectList);
+    reducedMotion.addEventListener('change', syncScenes);
+    document.addEventListener('visibilitychange', syncScenes);
+
+    // Keep venue badges and single links visible. Group the remaining resources.
+    var activeGroup;
+    function closeResources() {
+      if (!activeGroup) return;
+      activeGroup.querySelector('button').setAttribute('aria-expanded', 'false');
+      activeGroup.querySelector('.resource-card').hidden = true;
+      activeGroup = null;
+    }
+
+    projects.forEach(function (project) {
+      var links = project.querySelector('.project-links');
+      var resources = links.querySelectorAll('a:not(.project-venue)');
+      if (resources.length < 2) return;
+
+      var group = document.createElement('div');
+      group.className = 'resource-group';
+      var trigger = document.createElement('button');
+      var card = document.createElement('div');
+      var title = project.querySelector('h2');
+      card.className = 'resource-card';
+      card.id = title.id + '-resources';
+      card.hidden = true;
+      trigger.type = 'button';
+      trigger.setAttribute('aria-controls', card.id);
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-label', title.textContent.trim() + ' links');
+
+      resources.forEach(function (link, index) {
+        if (index < 2) {
+          var preview = link.firstElementChild.cloneNode(true);
+          preview.setAttribute('aria-hidden', 'true');
+          trigger.appendChild(preview);
+        }
+        link.append(link.dataset.label || (link.querySelector('.project-github') ? 'GitHub' : link.title));
+        card.appendChild(link);
+      });
+      group.append(trigger, card);
+      links.appendChild(group);
+
+      function showResources() {
+        closeResources();
+        activeGroup = group;
+        trigger.setAttribute('aria-expanded', 'true');
+        card.hidden = false;
+        var rect = trigger.getBoundingClientRect();
+        group.classList.toggle('opens-below', rect.top < card.offsetHeight + 8 && rect.top < innerHeight - rect.bottom);
+      }
+
+      var hovering = false;
+      group.addEventListener('pointerenter', function (event) {
+        hovering = event.pointerType === 'mouse' && window.matchMedia('(any-hover: hover)').matches;
+        if (hovering) showResources();
+      });
+      group.addEventListener('pointerleave', function (event) {
+        if (hovering && activeGroup === group && !card.contains(document.activeElement)) closeResources();
+        hovering = false;
+      });
+      trigger.addEventListener('click', function (event) {
+        if (activeGroup !== group) showResources();
+        else if (!event.detail || !hovering) closeResources();
+      });
+      group.addEventListener('focusout', function (event) {
+        if (activeGroup === group && !group.contains(event.relatedTarget)) closeResources();
+      });
+    });
+
+    document.addEventListener('pointerdown', function (event) {
+      if (activeGroup && !activeGroup.contains(event.target)) closeResources();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !activeGroup) return;
+      if (activeGroup.contains(document.activeElement)) activeGroup.querySelector('button').focus();
+      closeResources();
+    });
+
+    // Use the same topic assignments for the circuit and each project's tags.
+    projects.forEach(function (project) {
+      var tags = document.createElement('div');
+      tags.className = 'project-topic-tags';
+      buttons.forEach(function (button) {
+        if (!project.dataset.topics.split(' ').includes(button.value)) return;
+        var tag = document.createElement('button');
+        tag.type = 'button';
+        tag.value = button.value;
+        tag.title = button.textContent.trim();
+        tag.textContent = button.dataset.tag || tag.title;
+        tag.setAttribute('aria-pressed', 'false');
+        tag.setAttribute('aria-controls', 'project-list');
+        tag.addEventListener('click', function () {
+          selectTopic(selectedTopic === button ? null : button, true);
+          tag.scrollIntoView({ block: 'nearest' });
+        });
+        tags.appendChild(tag);
+      });
+      if (tags.childElementCount) project.querySelector('.project-heading').appendChild(tags);
+    });
+    var tagButtons = document.querySelectorAll('.project-topic-tags button');
+
+    function selectTopic(button, fromTag) {
+      closeResources();
       selectedTopic = button;
       selectedAt = clock;
       buttons.forEach(function (topic) {
         topic.setAttribute('aria-pressed', String(topic === button));
       });
 
+      tagButtons.forEach(function (tag) {
+        tag.setAttribute('aria-pressed', String(!!button && tag.value === button.value));
+      });
+
       var matches = [];
       projects.forEach(function (project) {
-        var visible = !button;
-        project.querySelectorAll('[data-topic]').forEach(function (example) {
-          example.hidden = !button || example.dataset.topic !== button.value;
-          if (!example.hidden) visible = true;
-        });
+        var visible = !button || project.dataset.topics.split(' ').includes(button.value);
         project.hidden = !visible;
         if (visible) matches.push(project);
       });
 
+      syncScenes();
       reset.hidden = !button;
       status.textContent = button
         ? button.textContent.trim() + ' · ' + matches.length + (matches.length === 1 ? ' project' : ' projects')
         : '';
-      if (button && matches.length && matches[0].getBoundingClientRect().bottom > window.innerHeight) {
+      if (button && !fromTag && matches.length && matches[0].getBoundingClientRect().bottom > window.innerHeight) {
         matches[0].scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       }
       if (context) draw();
